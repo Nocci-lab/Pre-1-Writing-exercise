@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SVOC Construction Word Order Game</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    padding: 20px;
+    max-width: 900px;
+    margin: auto;
+  }
+  h1 { text-align: center; }
+  .intro, .ja, .correct-sentence, .summary-item {
+    background: #fff;
+    padding: 12px;
+    margin-bottom: 10px;
+    border-left: 5px solid #4a90e2;
+  }
+  .sentence-box {
+    min-height: 50px;
+    background: #fff;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 2px dashed #ccc;
+  }
+  .word {
+    display: inline-block;
+    margin: 4px;
+    padding: 8px 12px;
+    background: #e0e0e0;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .used { background: #cfd8dc; }
+  button {
+    margin: 6px 5px;
+    padding: 8px 14px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .feedback {
+    font-weight: bold;
+    margin-top: 10px;
+    font-size: 16px;
+  }
+  canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+
+<h1>SVOC Construction Word Order Game</h1>
+
+<div class="intro">
+  全部で <strong>15問</strong> です。<br>
+  和訳を見て、SVOC構文になるよう英語を正しい語順に並べましょう。
+</div>
+
+<div id="game"></div>
+
+<div>
+  <button onclick="checkAnswer()">✔ Check Answer</button>
+  <button onclick="resetGame()">🔄 Restart</button>
+</div>
+
+<div id="feedback" class="feedback"></div>
+<div id="correctSentence" class="correct-sentence"></div>
+<div id="nextArea"></div>
+
+<canvas id="confetti"></canvas>
+
+<script>
+const QUESTIONS = [
+  {
+    ja: "地球温暖化は、CO2排出量の削減を急務にしています。",
+    sentence: "Global warming is making it urgent to reduce CO2 emissions.",
+    words: ["Global","warming","is","making","it","urgent","to","reduce","CO2","emissions"]
+  },
+  {
+    ja: "多くの人は、AIが自分たちの仕事をより効率的にすると感じています。",
+    sentence: "Many people find that AI makes their work more efficient.",
+    words: ["Many","people","find","that","AI","makes","their","work","more","efficient"]
+  },
+  {
+    ja: "少子高齢化は、社会保障制度の維持を難しくしています。",
+    sentence: "The aging population and declining birthrate are making it difficult to maintain the social security system.",
+    words: ["The","aging","population","and","declining","birthrate","are","making","it","difficult","to","maintain","the","social","security","system"]
+  },
+  {
+    ja: "私たちはジェンダー平等を実現可能だと考えるべきです。",
+    sentence: "We should consider that gender equality is achievable.",
+    words: ["We","should","consider","that","gender","equality","is","achievable"]
+  },
+  {
+    ja: "プラスチック廃棄物は、海洋生物を危険な状態にさらしている。",
+    sentence: "Plastic waste is putting marine life in danger.",
+    words: ["Plastic","waste","is","putting","marine","life","in","danger"]
+  },
+  {
+    ja: "高い失業率は、多くの人々を不安にさせる。",
+    sentence: "The high unemployment rate makes many people feel anxious.",
+    words: ["The","high","unemployment","rate","makes","many","people","feel","anxious"]
+  },
+  {
+    ja: "ロボットを導入することで、人々は製造プロセスをより生産的にできる。",
+    sentence: "By introducing robots, people can make the manufacturing process more productive.",
+    words: ["By","introducing","robots",",","people","can","make","the","manufacturing","process","more","productive"]
+  },
+  {
+    ja: "食品ロスを減らすことで、社会は食糧供給を持続可能にできる。",
+    sentence: "By reducing food waste, society can make food supply sustainable.",
+    words: ["By","reducing","food","waste",",","society","can","make","food","supply","sustainable"]
+  },
+  {
+    ja: "経済格差は、貧困の解決を困難にしている。",
+    sentence: "The economic gap is making it difficult to solve poverty.",
+    words: ["The","economic","gap","is","making","it","difficult","to","solve","poverty"]
+  },
+  {
+    ja: "リサイクルを義務化するべきである。通りを清潔に保つのに役立つからだ。",
+    sentence: "We should make recycling mandatory because it helps keep the streets clean.",
+    words: ["We","should","make","recycling","mandatory","because","it","helps","keep","the","streets","clean"]
+  },
+  {
+    ja: "多くの人は、満員電車やバスでの通勤でストレスを抱えています。在宅勤務は、彼らをそのようなストレスから解放してくれる。",
+    sentence: "Many people are stressed out from commuting on crowded trains and buses. Telecommuting can set them free from such stress.",
+    words: ["Many","people","are","stressed","out","from","commuting","on","crowded","trains","and","buses",".","Telecommuting","can","set","them","free","from","such","stress"]
+  },
+  {
+    ja: "多くの人は、教育費の削減を容認できないと感じる。",
+    sentence: "Many people find it unacceptable to cut education costs.",
+    words: ["Many","people","find","it","unacceptable","to","cut","education","costs"]
+  },
+  {
+    ja: "インターネットの普及はプライバシーを守ることを困難にした。",
+    sentence: "The spread of the internet has made it difficult for people to protect their privacy.",
+    words: ["The","spread","of","the","internet","has","made","it","difficult","for","people","to","protect","their","privacy"]
+  },
+  {
+    ja: "再生可能エネルギーに投資することで、私たちは社会をより持続可能にすることができる。",
+    sentence: "By investing in renewable energy, people can make society more sustainable.",
+    words: ["By","investing","in","renewable","energy",",","people","can","make","society","more","sustainable"]
+  },
+  {
+    ja: "グローバル化は、文化的多様性の理解を必要不可欠なものにした。",
+    sentence: "Globalization has made it essential to understand cultural diversity.",
+    words: ["Globalization","has","made","it","essential","to","understand","cultural","diversity"]
+  }
+];
+
+let current = 0;
+let chosen = [];
+
+const game = document.getElementById("game");
+const feedback = document.getElementById("feedback");
+const correctSentenceDiv = document.getElementById("correctSentence");
+const nextArea = document.getElementById("nextArea");
+
+function shuffle(arr) {
+  return arr.slice().sort(() => Math.random() - 0.5);
+}
+
+function speak(text) {
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "en-US";
+  speechSynthesis.speak(u);
+}
+
+/* Confetti */
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+let confettiPieces = [];
+
+function startConfetti() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  confettiPieces = Array.from({ length: 120 }, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height - canvas.height,
+    r: Math.random() * 6 + 4,
+    c: `hsl(${Math.random() * 360},100%,60%)`,
+    v: Math.random() * 3 + 2
+  }));
+  requestAnimationFrame(drawConfetti);
+  setTimeout(() => confettiPieces = [], 1200);
+}
+
+function drawConfetti() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  confettiPieces.forEach(p => {
+    p.y += p.v;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = p.c;
+    ctx.fill();
+  });
+  if (confettiPieces.length) requestAnimationFrame(drawConfetti);
+}
+
+function render() {
+  game.innerHTML = "";
+  feedback.textContent = "";
+  correctSentenceDiv.textContent = "";
+  nextArea.innerHTML = "";
+
+  if (current >= QUESTIONS.length) {
+    showSummary();
+    return;
+  }
+
+  const q = QUESTIONS[current];
+
+  const ja = document.createElement("div");
+  ja.className = "ja";
+  ja.textContent = `Q${current + 1}. ${q.ja}`;
+  game.appendChild(ja);
+
+  const sentenceBox = document.createElement("div");
+  sentenceBox.className = "sentence-box";
+
+  chosen.forEach((w, i) => {
+    const s = document.createElement("span");
+    s.className = "word used";
+    s.textContent = w;
+    s.onclick = () => { chosen.splice(i, 1); render(); };
+    sentenceBox.appendChild(s);
+  });
+
+  game.appendChild(sentenceBox);
+
+  const remaining = q.words.filter(
+    w => chosen.filter(x => x === w).length < q.words.filter(x => x === w).length
+  );
+
+  const box = document.createElement("div");
+  shuffle(remaining).forEach(w => {
+    const b = document.createElement("span");
+    b.className = "word";
+    b.textContent = w;
+    b.onclick = () => { chosen.push(w); render(); };
+    box.appendChild(b);
+  });
+  game.appendChild(box);
+}
+
+function normalize(str) {
+  return str.replace(/[.,]/g, "").replace(/\s+/g, " ").trim().toLowerCase();
+}
+
+function checkAnswer() {
+  const q = QUESTIONS[current];
+  const user = normalize(chosen.join(" "));
+  const correct = normalize(q.sentence);
+
+  correctSentenceDiv.textContent = q.sentence;
+  speak(q.sentence);
+  nextArea.innerHTML = "";
+
+  if (user === correct) {
+    feedback.textContent = "🎉 Correct!";
+    startConfetti();
+
+    const nextBtn = document.createElement("button");
+    nextBtn.textContent = "➡ Next";
+    nextBtn.onclick = () => {
+      current++;
+      chosen = [];
+      render();
+    };
+    nextArea.appendChild(nextBtn);
+  } else {
+    feedback.textContent = "❌ Incorrect. Try again.";
+
+    const retryBtn = document.createElement("button");
+    retryBtn.textContent = "🔁 Try Again";
+    retryBtn.onclick = () => {
+      chosen = [];
+      render();
+    };
+    nextArea.appendChild(retryBtn);
+  }
+}
+
+function showSummary() {
+  game.innerHTML = "<h2>🎉 All 15 questions completed!</h2>";
+  QUESTIONS.forEach(q => {
+    const d = document.createElement("div");
+    d.className = "summary-item";
+    d.innerHTML = `
+      <strong>${q.sentence}</strong><br>
+      ${q.ja}<br>
+      <button onclick="speak('${q.sentence}')">🔊 Listen</button>
+    `;
+    game.appendChild(d);
+  });
+}
+
+function resetGame() {
+  current = 0;
+  chosen = [];
+  render();
+}
+
+render();
+</script>
+
+</body>
+</html>
