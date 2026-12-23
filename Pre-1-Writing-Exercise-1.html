@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>It Construction Word Order Game</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    padding: 20px;
+    max-width: 900px;
+    margin: auto;
+  }
+  h1 { text-align: center; }
+  .intro, .ja, .correct-sentence, .summary-item {
+    background: #fff;
+    padding: 12px;
+    margin-bottom: 10px;
+    border-left: 5px solid #4a90e2;
+  }
+  .sentence-box {
+    min-height: 50px;
+    background: #fff;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 2px dashed #ccc;
+  }
+  .word {
+    display: inline-block;
+    margin: 4px;
+    padding: 8px 12px;
+    background: #e0e0e0;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .used { background: #cfd8dc; }
+  button {
+    margin: 6px 5px;
+    padding: 8px 14px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .feedback {
+    font-weight: bold;
+    margin-top: 10px;
+    font-size: 16px;
+  }
+  canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+
+<h1>It Construction Word Order Game</h1>
+
+<div class="intro">
+  全部で <strong>4問</strong> です。<br>
+  和訳を見て、英語を正しい語順に並べましょう。
+</div>
+
+<div id="game"></div>
+
+<div>
+  <button onclick="checkAnswer()">✔ Check Answer</button>
+  <button onclick="resetGame()">🔄 Restart</button>
+</div>
+
+<div id="feedback" class="feedback"></div>
+<div id="correctSentence" class="correct-sentence"></div>
+<div id="nextArea"></div>
+
+<canvas id="confetti"></canvas>
+
+<script>
+const QUESTIONS = [
+  {
+    ja: "人口は、発展途上国で今後も増え続けると予測されている。",
+    sentence: "It is predicted that the population will continue to grow in developing countries.",
+    words: ["It","is","predicted","that","the","population","will","continue","to","grow","in","developing","countries"]
+  },
+  {
+    ja: "先進国が発展途上国と高度な技術を共有することは不可欠である。",
+    sentence: "It is essential that developed countries share their advanced technology with developing countries.",
+    words: ["It","is","essential","that","developed","countries","share","their","advanced","technology","with","developing","countries"]
+  },
+  {
+    ja: "暑い地域にある国々にとって、作物の収穫量を増やすことは難しい。",
+    sentence: "It is difficult for countries in hot regions to increase crop yields.",
+    words: ["It","is","difficult","for","countries","in","hot","regions","to","increase","crop","yields"]
+  },
+  {
+    ja: "干ばつは、暑い地域にある国々が自国の作物の収穫量を増やすことを困難にしている。",
+    sentence: "Droughts make it difficult for countries in hot regions to increase their crop yields.",
+    words: ["Droughts","make","it","difficult","for","countries","in","hot","regions","to","increase","their","crop","yields"]
+  }
+];
+
+let current = 0;
+let chosen = [];
+
+const game = document.getElementById("game");
+const feedback = document.getElementById("feedback");
+const correctSentenceDiv = document.getElementById("correctSentence");
+const nextArea = document.getElementById("nextArea");
+
+function shuffle(arr) {
+  return arr.slice().sort(() => Math.random() - 0.5);
+}
+
+function speak(text) {
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "en-US";
+  speechSynthesis.speak(u);
+}
+
+/* ---------- Confetti ---------- */
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+let confettiPieces = [];
+
+function startConfetti() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  confettiPieces = Array.from({length: 120}, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height - canvas.height,
+    r: Math.random() * 6 + 4,
+    c: `hsl(${Math.random()*360},100%,60%)`,
+    v: Math.random() * 3 + 2
+  }));
+  requestAnimationFrame(drawConfetti);
+  setTimeout(() => confettiPieces = [], 1200);
+}
+
+function drawConfetti() {
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  confettiPieces.forEach(p => {
+    p.y += p.v;
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle = p.c;
+    ctx.fill();
+  });
+  if (confettiPieces.length) requestAnimationFrame(drawConfetti);
+}
+/* ---------- End Confetti ---------- */
+
+function render() {
+  game.innerHTML = "";
+  feedback.textContent = "";
+  correctSentenceDiv.textContent = "";
+  nextArea.innerHTML = "";
+
+  if (current >= QUESTIONS.length) {
+    showSummary();
+    return;
+  }
+
+  const q = QUESTIONS[current];
+
+  const ja = document.createElement("div");
+  ja.className = "ja";
+  ja.textContent = `Q${current+1}. ${q.ja}`;
+  game.appendChild(ja);
+
+  const sentenceBox = document.createElement("div");
+  sentenceBox.className = "sentence-box";
+
+  chosen.forEach((w,i) => {
+    const s = document.createElement("span");
+    s.className = "word used";
+    s.textContent = w;
+    s.onclick = () => { chosen.splice(i,1); render(); };
+    sentenceBox.appendChild(s);
+  });
+
+  game.appendChild(sentenceBox);
+
+  const remaining = q.words.filter(
+    w => chosen.filter(x=>x===w).length < q.words.filter(x=>x===w).length
+  );
+
+  const box = document.createElement("div");
+  shuffle(remaining).forEach(w => {
+    const b = document.createElement("span");
+    b.className = "word";
+    b.textContent = w;
+    b.onclick = () => { chosen.push(w); render(); };
+    box.appendChild(b);
+  });
+  game.appendChild(box);
+}
+
+function checkAnswer() {
+  const q = QUESTIONS[current];
+  const user = chosen.join(" ");
+  const correct = q.sentence.replace(".","");
+
+  correctSentenceDiv.textContent = q.sentence;
+  speak(q.sentence);
+  nextArea.innerHTML = "";
+
+  if (user === correct) {
+    feedback.textContent = "🎉 Correct!";
+    startConfetti();
+
+    const nextBtn = document.createElement("button");
+    nextBtn.textContent = "➡ Next";
+    nextBtn.onclick = () => {
+      current++;
+      chosen = [];
+      render();
+    };
+    nextArea.appendChild(nextBtn);
+
+  } else {
+    feedback.textContent = "❌ Incorrect. Try again.";
+
+    const retryBtn = document.createElement("button");
+    retryBtn.textContent = "🔁 Try Again";
+    retryBtn.onclick = () => {
+      chosen = [];
+      render();
+    };
+    nextArea.appendChild(retryBtn);
+  }
+}
+
+function showSummary() {
+  game.innerHTML = "<h2>🎉 All 4 questions completed!</h2>";
+  QUESTIONS.forEach(q => {
+    const d = document.createElement("div");
+    d.className = "summary-item";
+    d.innerHTML = `
+      <strong>${q.sentence}</strong><br>
+      ${q.ja}<br>
+      <button onclick="speak('${q.sentence}')">🔊 Listen</button>
+    `;
+    game.appendChild(d);
+  });
+}
+
+function resetGame() {
+  current = 0;
+  chosen = [];
+  render();
+}
+
+render();
+</script>
+
+</body>
+</html>
