@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FWE | Pre-1 Writing – Phrase Cards</title>
+<style>
+:root{--ink:#172840;--muted:#586b81;--blue:#244ba3;--blue-soft:#eaf0ff;--green:#14755c;--green-soft:#e7f5ee;--paper:#fff;--bg:#f1f5f8;--line:#d7e0ea;--bad:#ad2739;--shadow:0 5px 24px #1329440a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Hiragino Sans","Yu Gothic",Meiryo,sans-serif;line-height:1.65}button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}button:disabled{cursor:default;opacity:.5}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #7ca2ff;outline-offset:3px}button{touch-action:manipulation}header{background:#172b4b;color:#fff;padding:24px 20px 27px}.headin,main{max-width:980px;margin:auto}.brand{font-size:.78rem;font-weight:800;letter-spacing:.12em;color:#b6caf6}h1{margin:4px 0 2px;font-size:clamp(1.55rem,5vw,2.3rem);line-height:1.2;letter-spacing:-.04em}header p{margin:6px 0 0;color:#d9e4fa;font-size:.9rem}main{padding:18px 16px 44px}.navpanel,.exercise{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:clamp(14px,3vw,24px);margin-bottom:14px}.themes{display:grid;grid-template-columns:1fr 1fr;gap:8px}.theme{border:1px solid var(--line);background:#fff;border-radius:12px;text-align:left;padding:12px;line-height:1.45;font-weight:750}.theme small{display:block;color:var(--muted);font-weight:500;font-size:.77rem}.theme.active{border-color:#4166c1;background:var(--blue-soft);color:var(--blue)}.theme.active small{color:#405b93}.progress{display:flex;align-items:center;justify-content:space-between;margin:16px 0 7px;font-size:.8rem;color:var(--muted);font-weight:650}.bar{width:100%;height:7px;border-radius:8px;background:#e6edf4;overflow:hidden}.bar span{display:block;height:100%;background:var(--green);transition:width .2s}.levels{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:14px}.level{border:1px solid var(--line);border-radius:10px;background:white;padding:8px 2px;line-height:1.3;min-height:55px;font-weight:700;font-size:.8rem}.level small{display:block;font-size:.7rem;font-weight:500;margin-top:3px}.level.active{background:#244ba3;border-color:#244ba3;color:white}.level.done:not(.active){color:var(--green);background:var(--green-soft)}h2{font-size:1.27rem;line-height:1.4;margin:0 0 4px}h3{font-size:.94rem;margin:16px 0 6px}.instruction{font-size:.88rem;color:var(--muted);margin:0 0 16px}.match{display:grid;grid-template-columns:1fr 1fr;gap:12px}.column{display:flex;flex-direction:column;gap:8px}.column h3{margin-top:0}.phrase{width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;line-height:1.4;min-height:62px;font-weight:650;font-size:.96rem;overflow-wrap:anywhere}.phrase span{display:block;font-size:.78rem;color:var(--muted);font-weight:500;margin-top:5px}.phrase.noun{border-left:4px solid #5277d5}.phrase.verb{border-left:4px solid #259575}.phrase.selected{background:var(--blue-soft);border-color:var(--blue);box-shadow:0 0 0 2px #244ba330}.phrase.matched{background:var(--green-soft);border-color:#8ac5ac;color:var(--green);opacity:.75}.phrase.used{opacity:.45;background:#f1f4f7}.bank{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:18px}.paragraph{background:#f7f9fc;border:1px solid var(--line);border-radius:14px;padding:clamp(12px,3vw,20px);font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.05rem,2.7vw,1.25rem);line-height:2.15}.paragraph p{margin:0 0 14px}.paragraph p:last-child{margin:0}.slot{border:1.5px dashed #8193ad;background:#fff;border-radius:8px;min-height:38px;min-width:100px;padding:3px 9px;max-width:100%;line-height:1.45;font-family:system-ui,sans-serif;font-size:.88rem;display:inline-block;vertical-align:baseline;text-align:left;overflow-wrap:anywhere;color:var(--muted)}.slot.filled{border-style:solid;background:var(--blue-soft);border-color:#a2b7e6;color:var(--blue);font-weight:650}.slot.ready{border-color:var(--blue);background:#edf2ff}.slot.correct{background:var(--green-soft);color:var(--green);border-color:#65aa92}.slot.wrong{background:#fff0f1;color:var(--bad);border-color:#ce8290}.slot .hint{display:block;font-size:.72rem;font-weight:400;color:var(--muted)}.typing{margin-top:12px;display:grid;gap:9px}.typing label{display:block;font-size:.85rem;font-weight:650}.typing input{width:100%;padding:11px;border:1.5px solid var(--line);border-radius:9px;background:#fff;font-size:1rem}.typing input.correct{border-color:var(--green);background:var(--green-soft)}.typing input.wrong{border-color:var(--bad);background:#fff0f1}.actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:18px}.primary,.secondary{border-radius:10px;padding:10px 16px;font-weight:700;border:1px solid var(--blue);background:var(--blue);color:#fff;min-height:44px}.secondary{border-color:var(--line);background:white;color:var(--ink)}.feedback{margin-top:14px;padding:12px 14px;border-radius:10px;background:#eef2fd;color:var(--blue);font-weight:650;font-size:.9rem}.feedback.good{background:var(--green-soft);color:var(--green)}.feedback.error{background:#fff0f1;color:var(--bad)}.feedback:empty{display:none}.reference{border-top:1px solid var(--line);margin-top:18px;padding-top:10px}.reference p{margin:4px 0 8px}.model{font-family:Georgia,"Times New Roman",serif;font-size:1.12rem;line-height:1.7}.model strong{color:var(--blue)}.ja{font-size:.84rem;color:var(--muted)}textarea{resize:vertical;width:100%;min-height:180px;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:14px;line-height:1.6}textarea:focus{border-color:var(--blue)}.wordcount{text-align:right;color:var(--muted);font-size:.8rem;margin:3px 0 0}.checklist{display:grid;gap:8px;margin-top:14px}.checklist label{display:flex;align-items:flex-start;gap:8px;font-size:.87rem;cursor:pointer}.checklist input{width:18px;height:18px;accent-color:var(--green);flex:0 0 auto;margin-top:4px}.prompt{background:var(--blue-soft);border-radius:12px;padding:12px 16px;margin:10px 0 14px}.prompt b{display:block}.prompt p{font-size:.9rem;margin:4px 0 0}footer{text-align:center;color:var(--muted);font-size:.77rem;padding:10px 0}.legend{font-size:.77rem;color:var(--muted);margin:0 0 8px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;background:#5277d5}.dot.verb{background:#259575}.subhint{font-size:.8rem;color:var(--muted);margin:8px 0}.number{font-weight:800;color:var(--blue)}@media(max-width:500px){main{padding:12px 9px 25px}.navpanel,.exercise{padding:13px;border-radius:13px}.theme{padding:10px;font-size:.88rem}.theme small{font-size:.72rem}.match{gap:6px}.phrase{padding:9px;font-size:.83rem;min-height:64px}.phrase span{font-size:.72rem}.bank{gap:6px}.level{font-size:.76rem}.level small{font-size:.62rem}.paragraph{padding:12px}.actions .primary{flex:1}.slot{min-width:75px}.column h3{font-size:.85rem}}
+.themes{grid-template-columns:repeat(3,minmax(0,1fr))}.theme{padding:10px 12px;font-size:.95rem}.theme small{margin-top:2px}.current-topic{color:var(--blue);font-size:.78rem;font-weight:750;margin-bottom:4px}.phrase{overflow-wrap:anywhere}.theme{overflow-wrap:anywhere}@media(max-width:600px){.themes{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.theme{padding:7px 8px;font-size:.83rem}.theme small{font-size:.7rem}}
+.shadow-panel{border:1px solid #c9d8ed;background:#f4f8ff;padding:16px;border-radius:14px;margin:12px 0}.shadow-settings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0 14px}.shadow-settings label{font-size:.8rem;font-weight:700;color:var(--muted)}.shadow-settings select{display:block;width:100%;background:white;border:1px solid var(--line);border-radius:8px;padding:9px 5px;margin-top:4px;font:inherit;color:var(--ink)}.shadow-buttons{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.shadow-buttons button{flex:1 1 auto}.shadow-status{min-height:28px;margin:8px 0 0;font-size:.88rem;font-weight:650;color:var(--blue)}.shadow-status.error{color:var(--bad)}.shadow-words{display:grid;gap:12px}.shadow-line{display:grid;grid-template-columns:1fr auto;align-items:start;gap:8px;border:1px solid var(--line);border-radius:12px;background:white;padding:12px}.shadow-line.speaking{border-color:#6f94e1;background:#eaf0ff}.shadow-sentence-text{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.05rem,2.6vw,1.24rem);line-height:1.7;margin:0}.shadow-chunk{border-radius:4px;padding:2px 1px}.shadow-chunk.speaking{background:#c7dafb;color:#193b86;box-decoration-break:clone;-webkit-box-decoration-break:clone}.shadow-slash{color:#8392aa;font-size:.8em}.shadow-hidden .shadow-sentence-text{visibility:hidden}.shadow-line button{padding:7px 10px;min-height:38px;font-size:.82rem;white-space:nowrap}.shadow-toggle{display:flex;align-items:center;gap:6px;margin:10px 0;font-size:.86rem;font-weight:650}.shadow-toggle input{accent-color:var(--blue);width:18px;height:18px}.shadow-note{font-size:.78rem;color:var(--muted);margin:10px 0 0}.shadow-shortcut[hidden]{display:none}.shadow-shortcut{margin-top:10px;width:100%;text-align:center;border-radius:10px;border:1px solid var(--line);padding:8px;background:#fff;font-size:.84rem;font-weight:700;color:var(--blue)}.shadow-count{font-size:.85rem;color:var(--green);font-weight:700;margin:6px 0}.shadow-done{color:var(--green)}@media(max-width:480px){.shadow-panel{padding:10px}.shadow-settings{gap:5px}.shadow-settings label{font-size:.72rem}.shadow-settings select{font-size:.8rem}.shadow-line{padding:9px;gap:6px}.shadow-line button{padding:6px}.shadow-buttons button{font-size:.83rem;padding:8px}}
+.voice-control{display:block;margin:0 0 12px;font-size:.84rem;font-weight:700;color:var(--muted)}.voice-control select{display:block;width:100%;margin-top:5px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:white;color:var(--ink);font:inherit}.voice-note{font-size:.77rem;font-weight:500;color:var(--muted);margin:5px 0 0;overflow-wrap:anywhere}
+.writing-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start;margin:14px 0}.writing-translation{background:var(--blue-soft);border:1px solid #ccdaf4;border-radius:12px;padding:16px}.writing-translation h3{margin:0 0 10px;color:var(--blue);font-size:.95rem}.writing-translation ol{margin:0;padding:0 0 0 1.5em;font-size:.95rem;line-height:1.85}.writing-translation li+li{margin-top:10px}.writing-answer{min-width:0;display:flex;flex-direction:column}.writing-answer label{margin:0 0 7px;font-size:.92rem;font-weight:700;color:var(--ink)}.writing-answer textarea{min-height:280px;font-size:1rem;line-height:1.75}.writing-grid .wordcount{margin-top:5px}@media(max-width:680px){.writing-grid{grid-template-columns:1fr;gap:12px}.writing-translation{padding:13px}.writing-answer textarea{min-height:210px}}
+</style>
+</head>
+<body>
+<header><div class="headin"><div class="brand">FUN WITH ENGLISH · PRE-1</div><h1>Writing Phrase Cards</h1><p>熟語を組み合わせて、英検準1級の理由段落を書こう。</p></div></header>
+<main>
+<section class="navpanel" aria-label="テーマとレベル">
+<div class="themes" id="themes"></div>
+<div class="progress"><span>学習進度</span><span id="progressText"></span></div>
+<div class="bar" role="progressbar" aria-label="全レベルの進捗" aria-valuemin="0" aria-valuemax="60" aria-valuenow="0"><span id="progressBar"></span></div>
+<nav class="levels" id="levels" aria-label="レベル"></nav>
+<button id="shadowShortcut" class="shadow-shortcut" hidden>音読・シャドーイング（Level 4復習）</button>
+</section>
+<section class="exercise" id="exercise"></section>
+<footer>FWE · Writing Practice</footer>
+</main>
+<script>
+'use strict';
+const topics=[
+{title:'Education & AI',ja:'教育・AI',prompt:'教育におけるテクノロジー活用能力の低さに、政府はどう対処できるでしょうか。',cards:[
+['low technological literacy','テクノロジー活用能力の低さ','noun'],
+['provide each student with a computer','生徒一人ひとりにコンピューターを提供する','verb'],
+['interact with AI','AIとやり取りする','verb'],
+['critical thinking skills','批判的思考力','noun'],
+['make informed decisions','十分な情報に基づいた判断をする','verb']
+],segments:['The government can address the issue of ',' by encouraging schools to ','.','This allows students to ',' on a daily basis, which may improve their ','.','As a result, they may be able to ',' about their future.'],translations:['政府は、学校が生徒一人ひとりにコンピューターを提供することを奨励することで、テクノロジー活用能力の低さという問題に対処することができます。','これにより、生徒は日常的にAIとやり取りでき、批判的思考力が向上する可能性があります。','その結果、自分たちの将来について、十分な情報に基づいた判断ができるようになるかもしれません。']},
+{title:'Plastic Waste',ja:'プラスチックごみ',prompt:'プラスチックごみの問題に、政府はどう対処できるでしょうか。',cards:[
+['plastic waste','プラスチックごみ','noun'],
+['use reusable shopping bags','繰り返し使える買い物袋を使う','verb'],
+['reduce their use of plastic','プラスチックの使用を減らす','verb'],
+['environmental awareness','環境への意識','noun'],
+['make environmentally responsible choices','環境に配慮した選択をする','verb']
+],segments:['The government can address the issue of ',' by encouraging people to ','.','This allows people to ',', which may raise their ','.','As a result, they may be able to ','.'],translations:['政府は、人々に繰り返し使える買い物袋の使用を奨励することで、プラスチックごみの問題に対処することができます。','これにより、人々はプラスチックの使用を減らすことができ、環境への意識を高める可能性があります。','その結果、環境に配慮した選択ができるようになるかもしれません。']},
+{
+  "title": "Food Waste",
+  "ja": "食品廃棄",
+  "prompt": "食品廃棄の問題に、政府はどう対処できるでしょうか。",
+  "cards": [
+    [
+      "food waste",
+      "食品廃棄",
+      "noun"
+    ],
+    [
+      "donate unsold food to food banks",
+      "売れ残った食品をフードバンクに寄付する",
+      "verb"
+    ],
+    [
+      "gain access to nutritious food",
+      "栄養のある食品を手に入れる",
+      "verb"
+    ],
+    [
+      "food insecurity",
+      "食料を安定して得られない状態",
+      "noun"
+    ],
+    [
+      "build a more sustainable food system",
+      "より持続可能な食料システムを築く",
+      "verb"
+    ]
+  ],
+  "segments": [
+    "The government can address the issue of ",
+    " by encouraging supermarkets to ",
+    ".",
+    "This allows people in need to ",
+    ", which may help reduce ",
+    ".",
+    "As a result, society may be able to ",
+    "."
+  ],
+  "translations": [
+    "政府は、スーパーマーケットに売れ残った食品をフードバンクに寄付するよう奨励することで、食品廃棄の問題に対処できます。",
+    "これにより、支援を必要とする人々は栄養のある食品を手に入れることができ、食料を安定して得られない状態の改善につながる可能性があります。",
+    "その結果、社会はより持続可能な食料システムを築けるかもしれません。"
+  ]
+},
+{
+  "title": "Labor Shortages",
+  "ja": "人手不足",
+  "prompt": "人手不足の問題に、政府はどう対処できるでしょうか。",
+  "cards": [
+    [
+      "labor shortages",
+      "人手不足",
+      "noun"
+    ],
+    [
+      "adopt automation technologies",
+      "自動化技術を導入する",
+      "verb"
+    ],
+    [
+      "complete routine tasks more efficiently",
+      "日常的な業務をより効率的に行う",
+      "verb"
+    ],
+    [
+      "workload",
+      "仕事の負担",
+      "noun"
+    ],
+    [
+      "maintain productivity with fewer workers",
+      "より少ない従業員で生産性を維持する",
+      "verb"
+    ]
+  ],
+  "segments": [
+    "The government can address the issue of ",
+    " by encouraging companies to ",
+    ".",
+    "This allows employees to ",
+    ", which may reduce their ",
+    ".",
+    "As a result, companies may be able to ",
+    "."
+  ],
+  "translations": [
+    "政府は、企業に自動化技術の導入を奨励することで、人手不足の問題に対処できます。",
+    "これにより、従業員は日常的な業務をより効率的に行うことができ、仕事の負担が軽減される可能性があります。",
+    "その結果、企業はより少ない従業員で生産性を維持できるかもしれません。"
+  ]
+},
+{
+  "title": "Educational Inequality",
+  "ja": "教育格差",
+  "prompt": "教育格差の問題に、政府はどう対処できるでしょうか。",
+  "cards": [
+    [
+      "educational inequality",
+      "教育格差",
+      "noun"
+    ],
+    [
+      "provide financial support to low-income families",
+      "低所得世帯に経済的支援を提供する",
+      "verb"
+    ],
+    [
+      "gain access to better educational opportunities",
+      "より良い教育機会を得る",
+      "verb"
+    ],
+    [
+      "academic performance",
+      "学業成績",
+      "noun"
+    ],
+    [
+      "pursue a wider range of careers",
+      "より幅広い職業の選択肢を追求する",
+      "verb"
+    ]
+  ],
+  "segments": [
+    "The government can address the issue of ",
+    " by expanding programs that ",
+    ".",
+    "This allows children from these families to ",
+    ", which may improve their ",
+    ".",
+    "As a result, they may be able to ",
+    " in the future."
+  ],
+  "translations": [
+    "政府は、低所得世帯に経済的支援を提供する制度を拡充することで、教育格差の問題に対処できます。",
+    "これにより、こうした家庭の子どもたちはより良い教育機会を得ることができ、学業成績が向上する可能性があります。",
+    "その結果、将来、より幅広い職業の選択肢を追求できるかもしれません。"
+  ]
+},
+{
+  "title": "Global Warming",
+  "ja": "地球温暖化",
+  "prompt": "地球温暖化の問題に、政府はどう対処できるでしょうか。",
+  "cards": [
+    [
+      "global warming",
+      "地球温暖化",
+      "noun"
+    ],
+    [
+      "switch to renewable energy",
+      "再生可能エネルギーに切り替える",
+      "verb"
+    ],
+    [
+      "reduce their consumption of fossil fuels",
+      "化石燃料の消費を減らす",
+      "verb"
+    ],
+    [
+      "greenhouse gas emissions",
+      "温室効果ガスの排出",
+      "noun"
+    ],
+    [
+      "limit the effects of climate change",
+      "気候変動の影響を抑える",
+      "verb"
+    ]
+  ],
+  "segments": [
+    "The government can address the issue of ",
+    " by encouraging companies to ",
+    ".",
+    "This allows them to ",
+    ", which may help reduce ",
+    ".",
+    "As a result, society may be able to ",
+    "."
+  ],
+  "translations": [
+    "政府は、企業に再生可能エネルギーへの切り替えを奨励することで、地球温暖化の問題に対処できます。",
+    "これにより、企業は化石燃料の消費を減らすことができ、温室効果ガスの排出削減につながる可能性があります。",
+    "その結果、社会は気候変動の影響を抑えられるかもしれません。"
+  ]
+},
+{
+  "title": "Declining Birthrates",
+  "ja": "少子化",
+  "prompt": "少子化の問題に、政府はどう対処できるでしょうか。",
+  "cards": [
+    [
+      "declining birthrates",
+      "出生率の低下",
+      "noun"
+    ],
+    [
+      "expand access to affordable childcare",
+      "手頃な料金の保育サービスを利用できる機会を広げる",
+      "verb"
+    ],
+    [
+      "continue working after having children",
+      "子どもを持った後も働き続ける",
+      "verb"
+    ],
+    [
+      "financial stability",
+      "経済的な安定",
+      "noun"
+    ],
+    [
+      "have the number of children they want",
+      "希望する人数の子どもを持つ",
+      "verb"
+    ]
+  ],
+  "segments": [
+    "The government can address the issue of ",
+    " by working with local authorities to ",
+    ".",
+    "This allows parents to ",
+    ", which may improve their ",
+    ".",
+    "As a result, more families may be able to ",
+    "."
+  ],
+  "translations": [
+    "政府は、地方自治体と協力して手頃な料金の保育サービスを利用できる機会を広げることで、出生率の低下という問題に対処できます。",
+    "これにより、親は子どもを持った後も働き続けることができ、経済的な安定につながる可能性があります。",
+    "その結果、より多くの家庭が希望する人数の子どもを持てるようになるかもしれません。"
+  ]
+},
+{
+  "title": "An Aging Population",
+  "ja": "高齢化",
+  "prompt": "高齢化に伴う課題に、政府はどう対処できるでしょうか。",
+  "cards": [
+    [
+      "an aging population",
+      "人口の高齢化",
+      "noun"
+    ],
+    [
+      "organize activities for older adults",
+      "高齢者向けの活動を企画する",
+      "verb"
+    ],
+    [
+      "stay physically and socially active",
+      "身体的にも社会的にも活動的でいる",
+      "verb"
+    ],
+    [
+      "physical and mental health",
+      "心身の健康",
+      "noun"
+    ],
+    [
+      "lead more independent lives",
+      "より自立した生活を送る",
+      "verb"
+    ]
+  ],
+  "segments": [
+    "The government can address the issue of ",
+    " by encouraging local communities to ",
+    ".",
+    "This allows older adults to ",
+    ", which may improve their ",
+    ".",
+    "As a result, they may be able to ",
+    "."
+  ],
+  "translations": [
+    "政府は、地域社会に高齢者向けの活動を企画するよう奨励することで、高齢化の問題に対処できます。",
+    "これにより、高齢者は身体的にも社会的にも活動的でいることができ、心身の健康が改善する可能性があります。",
+    "その結果、より自立した生活を送れるようになるかもしれません。"
+  ]
+},
+{
+  "title": "Traffic Accidents",
+  "ja": "交通事故",
+  "prompt": "交通事故を減らすために、政府はどのような対策を取れるでしょうか。",
+  "cards": [
+    [
+      "traffic accidents",
+      "交通事故",
+      "noun"
+    ],
+    [
+      "introduce stricter penalties",
+      "より厳しい罰則を導入する",
+      "verb"
+    ],
+    [
+      "avoid drunk driving",
+      "飲酒運転を避ける",
+      "verb"
+    ],
+    [
+      "the risk of accidents",
+      "事故のリスク",
+      "noun"
+    ],
+    [
+      "create a safer society",
+      "より安全な社会を築く",
+      "verb"
+    ]
+  ],
+  "segments": [
+    "The government can address the issue of ",
+    " by taking steps to ",
+    " for drunk driving.",
+    "This may encourage drivers to ",
+    ", which may reduce ",
+    ".",
+    "As a result, we may be able to ",
+    "."
+  ],
+  "translations": [
+    "政府は、飲酒運転に対するより厳しい罰則を導入するための措置を取ることで、交通事故の問題に対処できます。",
+    "これにより、運転者は飲酒運転を避けるよう促され、事故のリスクが低下する可能性があります。",
+    "その結果、私たちはより安全な社会を築けるかもしれません。"
+  ]
+},
+{
+  "title": "Income Inequality",
+  "ja": "所得格差",
+  "prompt": "所得格差の問題に、政府はどう対処できるでしょうか。",
+  "cards": [
+    [
+      "income inequality",
+      "所得格差",
+      "noun"
+    ],
+    [
+      "offer job training to low-income workers",
+      "低所得の労働者に職業訓練を提供する",
+      "verb"
+    ],
+    [
+      "develop marketable skills",
+      "就職に役立つスキルを身につける",
+      "verb"
+    ],
+    [
+      "employment prospects",
+      "就職の見通し",
+      "noun"
+    ],
+    [
+      "increase their household income",
+      "世帯収入を増やす",
+      "verb"
+    ]
+  ],
+  "segments": [
+    "The government can address the issue of ",
+    " by encouraging companies to ",
+    ".",
+    "This allows participants to ",
+    ", which may improve their ",
+    ".",
+    "As a result, they may be able to ",
+    "."
+  ],
+  "translations": [
+    "政府は、企業に低所得の労働者への職業訓練の提供を奨励することで、所得格差の問題に対処できます。",
+    "これにより、参加者は就職に役立つスキルを身につけることができ、就職の見通しが改善する可能性があります。",
+    "その結果、世帯収入を増やせるかもしれません。"
+  ]
+},
+{
+  "title": "Self-driving Cars",
+  "ja": "自動運転車",
+  "prompt": "自動運転車は、交通事故の問題の解決にどう役立つでしょうか。",
+  "cards": [
+    [
+      "traffic accidents",
+      "交通事故",
+      "noun"
+    ],
+    [
+      "promote the use of self-driving cars",
+      "自動運転車の利用を促進する",
+      "verb"
+    ],
+    [
+      "reduce human error",
+      "人為的なミスを減らす",
+      "verb"
+    ],
+    [
+      "road safety",
+      "交通の安全性",
+      "noun"
+    ],
+    [
+      "create a safer transportation system",
+      "より安全な交通システムを築く",
+      "verb"
+    ]
+  ],
+  "segments": [
+    "The government can address the issue of ",
+    " by working with automakers to ",
+    ".",
+    "This may allow transportation companies to ",
+    ", which could improve ",
+    ".",
+    "As a result, we may be able to ",
+    "."
+  ],
+  "translations": [
+    "政府は、自動車メーカーと協力して自動運転車の利用を促進することで、交通事故の問題に対処できます。",
+    "これにより、交通事業者は人為的なミスを減らせる可能性があり、交通の安全性が向上するかもしれません。",
+    "その結果、私たちはより安全な交通システムを築けるかもしれません。"
+  ]
+},
+{
+  "title": "Space Exploration",
+  "ja": "宇宙開発・宇宙探査",
+  "prompt": "宇宙探査は、限られた天然資源の問題の解決にどう役立つ可能性があるでしょうか。",
+  "cards": [
+    [
+      "limited natural resources",
+      "限られた天然資源",
+      "noun"
+    ],
+    [
+      "invest in space exploration",
+      "宇宙探査に投資する",
+      "verb"
+    ],
+    [
+      "explore alternative sources of raw materials",
+      "代替となる原材料の供給源を探る",
+      "verb"
+    ],
+    [
+      "dependence on Earth's natural resources",
+      "地球の天然資源への依存",
+      "noun"
+    ],
+    [
+      "secure resources for future generations",
+      "次世代のために資源を確保する",
+      "verb"
+    ]
+  ],
+  "segments": [
+    "The government can address the issue of ",
+    " by working with private companies to ",
+    ".",
+    "This may allow scientists to ",
+    ", which could eventually reduce our ",
+    ".",
+    "As a result, we may be able to ",
+    "."
+  ],
+  "translations": [
+    "政府は、民間企業と協力して宇宙探査に投資することで、限られた天然資源の問題に対処できます。",
+    "これにより、科学者は代替となる原材料の供給源を探れる可能性があり、将来的に地球の天然資源への依存を減らせるかもしれません。",
+    "その結果、私たちは次世代のために資源を確保できるようになるかもしれません。"
+  ]
+}
+];
+const names=['マッチング','カード＋和訳','英語カード','タイピング','自由英作文'];
+const titles=['英語と日本語をマッチング','熟語カードを当てはめる','英語だけで当てはめる','熟語をタイピングする','自力で3文の段落を書く'];
+let theme=0,level=0,selected=null,placed=[],pairs=[],orderA=[],orderB=[],typed=[],checked=false,reference=false,writing='',checklist=[false,false,false,false],progress={};
+try{progress=JSON.parse(localStorage.getItem('fwe-writing-cards-v1')||'{}')||{};if(typeof progress!=='object'||Array.isArray(progress))progress={}}catch{}
+const el=id=>document.getElementById(id);
+let shadowOpen=false,shadowRounds=0,audioToken=0,audioTimer=null,audioWatchdog=null,activeUtterance=null;
+let audioRate=0.9,audioRepeat=3,audioGap='auto',audioHide=false,audioVoiceId='auto';
+try{audioVoiceId=localStorage.getItem('fwe-writing-voice-v1')||'auto'}catch{}
+const t=()=>topics[theme];
+const key=()=>theme+'-'+level;
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function mark(){progress[key()]=true;try{localStorage.setItem('fwe-writing-cards-v1',JSON.stringify(progress))}catch{}renderNav()}
+function renderNav(){
+ el('themes').innerHTML=topics.map((x,i)=>'<button class="theme '+(i===theme?'active':'')+'" data-theme="'+i+'" aria-pressed="'+(i===theme)+'">'+x.title+'<small>'+x.ja+' · '+names.filter((_,j)=>progress[i+'-'+j]===true).length+'/5</small></button>').join('');
+ el('levels').innerHTML=names.map((x,i)=>'<button class="level '+(i===level?'active ':'')+(progress[theme+'-'+i]?'done':'')+'" data-level="'+i+'" aria-pressed="'+(i===level)+'">Lv. '+(i+1)+(progress[theme+'-'+i]?' ✓':'')+'<small>'+x+'</small></button>').join('');
+ const count=topics.reduce((sum,_,i)=>sum+names.filter((_,j)=>progress[i+'-'+j]===true).length,0);
+ el('progressText').textContent=count+' / '+(topics.length*names.length)+' クリア';el('progressBar').style.width=(count/(topics.length*names.length)*100)+'%';document.querySelector('.bar').setAttribute('aria-valuenow',count);
+ document.querySelectorAll('[data-theme]').forEach(b=>b.onclick=()=>{theme=+b.dataset.theme;level=0;reset()});
+ document.querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>{level=+b.dataset.level;reset()});
+ const shortcut=el('shadowShortcut');shortcut.hidden=!progress[theme+'-3']||shadowOpen;shortcut.onclick=openShadow;
+}
+function reset(){stopAudio();shadowOpen=false;selected=null;placed=Array(5).fill(null);pairs=[];typed=Array(5).fill('');checked=false;reference=false;writing='';checklist=[false,false,false,false];orderA=shuffle([0,1,2,3,4]);orderB=shuffle([0,1,2,3,4]);if(orderA.every((v,i)=>v===orderB[i]))orderB.push(orderB.shift());renderNav();render()}
+function feedback(msg,kind=''){el('feedback').textContent=msg;el('feedback').className='feedback '+kind}
+function paragraph(slot){const s=t().segments;return '<div class="paragraph"><p>'+s[0]+slot(0)+s[1]+slot(1)+s[2]+'</p><p>'+s[3]+slot(2)+s[4]+slot(3)+s[5]+'</p><p>'+s[6]+slot(4)+s[7]+'</p></div>'}
+function refBox(){return '<div class="reference"><h3>Model answer ・ 模範解答</h3>'+paragraph(i=>'<strong>'+esc(t().cards[i][0])+'</strong>')+'<div class="ja">'+t().translations.map(s=>'<p>'+esc(s)+'</p>').join('')+'</div></div>'}
+function card(i,lang,extra=''){const c=t().cards[i];return '<button class="phrase '+(lang==='en'?c[2]:'')+' '+extra+'" data-card="'+i+'" data-lang="'+lang+'" aria-pressed="'+(selected===i&&lang==='en')+'" '+(extra.includes('matched')?'disabled':'')+'>'+esc(c[lang==='en'?0:1])+(level===1&&lang==='en'?'<span>'+esc(c[1])+'</span>':'')+'</button>'}
+function actions(primary,extra=''){return '<div class="actions">'+primary+extra+'<button class="secondary" id="reset">もう一度</button></div>'}
+function nextBtn(){return '<button class="primary" id="next">'+(level===3?'音読・シャドーイングへ →':level<4?'次のレベルへ →':theme<topics.length-1?'次のテーマへ →':'最初のテーマへ →')+'</button>'}
+function render(){
+ if(shadowOpen){renderShadow();return;}
+ const instructions=[
+ '左の英語カードを選び、右の日本語カードを押して意味を合わせよう。',
+ '熟語カードを選んでから、英文中の空欄を押そう。空欄をもう一度押すとカードを戻せます。',
+ '日本語のヒントなしで、文法と文の意味を考えながらカードを入れよう。',
+ '日本語のヒントを見て、各空欄に入る熟語を英語で入力しよう。',
+ '3文の和訳をヒントに、覚えた構文と熟語を使って英文を書こう。模範英文は書いた後に確認できます。'
+ ];
+ let html='<div class="current-topic">'+t().title+' · '+t().ja+'</div><h2>Level '+(level+1)+'　'+titles[level]+'</h2><p class="instruction">'+instructions[level]+'</p>';
+ if(level===0){
+   html+='<div class="match"><div class="column"><h3>English</h3>'+orderA.map(i=>card(i,'en',(pairs.includes(i)?'matched':selected===i?'selected':''))).join('')+'</div><div class="column"><h3>日本語</h3>'+orderB.map(i=>card(i,'ja',pairs.includes(i)?'matched':'')).join('')+'</div></div>';
+   html+='<p class="subhint">'+pairs.length+' / 5 ペア</p>'+actions(pairs.length===5?nextBtn():'');
+ }else if(level===1||level===2){
+   html+='<h3>Phrase cards</h3><div class="legend"><span class="dot"></span>名詞句　<span class="dot verb"></span>動詞句</div><div class="bank">'+orderA.map(i=>card(i,'en',(selected===i?'selected ':'')+(placed.includes(i)?'used':''))).join('')+'</div>';
+   html+=paragraph(i=>'<button class="slot '+(placed[i]!==null?'filled ':'')+(selected!==null?'ready ':'')+(checked?(placed[i]===i?'correct':'wrong'):'')+'" data-slot="'+i+'">'+(placed[i]===null?'('+ (i+1)+')　____':esc(t().cards[placed[i]][0]))+'</button>');
+   html+=actions(checked&&placed.every((v,i)=>v===i)?nextBtn():'<button class="primary" id="check" '+(placed.includes(null)?'disabled':'')+'>答え合わせ</button>',checked?'<button class="secondary" id="showRef">'+(reference?'模範解答を隠す':'模範解答を見る')+'</button>':'');
+ }else if(level===3){
+   html+=paragraph(i=>'<span class="slot '+(typed[i]?'filled ':'')+(checked?(isCorrect(typed[i],t().cards[i][0])?'correct':'wrong'):'')+'" data-preview="'+i+'">'+(typed[i]?esc(typed[i]):'('+ (i+1)+')　____')+'</span>');
+   html+='<form id="typingForm" autocomplete="off"><div class="typing">'+t().cards.map((c,i)=>'<label for="input'+i+'"><span class="number">'+(i+1)+'.</span> '+esc(c[1])+'<input id="input'+i+'" data-input="'+i+'" type="text" autocapitalize="none" spellcheck="false" class="'+(checked?(isCorrect(typed[i],c[0])?'correct':'wrong'):'')+'" value="'+esc(typed[i])+'" '+(checked&&typed.every((v,j)=>isCorrect(v,t().cards[j][0]))?'readonly':'')+' placeholder="Type the phrase here"></label>').join('')+'</div></form>';
+   html+=actions(checked&&typed.every((v,i)=>isCorrect(v,t().cards[i][0]))?nextBtn():'<button class="primary" id="check">答え合わせ</button>',checked?'<button class="secondary" id="showRef">'+(reference?'模範解答を隠す':'模範解答を見る')+'</button>':'');
+ }else{
+   html+='<div class="prompt"><b>'+t().title+'</b><p>'+esc(t().prompt)+'</p></div><div class="writing-grid"><section class="writing-translation" aria-labelledby="translationHeading"><h3 id="translationHeading">和訳ヒント（全文）</h3><ol>'+t().translations.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol></section><div class="writing-answer"><label for="writing">Your paragraph ・ 英作文</label><textarea id="writing" spellcheck="false" placeholder="Write your three sentences here..." aria-describedby="translationHeading">'+esc(writing)+'</textarea><p class="wordcount" id="wc">'+words(writing)+' words</p></div></div>';
+   if(reference){
+     html+=refBox()+'<h3>Self-check ・ 自己チェック</h3><div class="checklist">'+['問題と対策を The government can address the issue of ～ by ～ing. などで書いた。','This allows ～ to ... などで具体的な効果を説明した。','As a result, ～ などで最終的なメリットを書いた。','文法・スペル・内容の論理的なつながりを確認した。'].map((s,i)=>'<label><input type="checkbox" data-self="'+i+'" '+(checklist[i]?'checked':'')+'>'+s+'</label>').join('')+'</div>';
+     html+=actions(progress[key()]&&checklist.every(Boolean)?nextBtn():'<button class="primary" id="complete" '+(!checklist.every(Boolean)?'disabled':'')+'>自己チェック完了</button>');
+   }else html+=actions('<button class="primary" id="showRef" '+(!writing.trim()?'disabled':'')+'>書いた英文を模範解答と比べる</button>');
+ }
+ html+='<div class="feedback" id="feedback" role="status" aria-live="polite"></div>';
+ if(level!==4&&reference)html+=refBox();
+ el('exercise').innerHTML=html;bind();
+ if(level===0&&pairs.length===5)feedback('Perfect! 5つの熟語をマスターしました。','good');
+}
+function norm(s){return s.trim().toLowerCase().replace(/[’‘]/g,"'").replace(/[‐‑–]/g,'-').replace(/\s+/g,' ').replace(/[.!?]+$/,'')}
+function isCorrect(a,b){return norm(a)===norm(b)}
+function words(s){return s.trim()?s.trim().split(/\s+/).length:0}
+function bind(){
+ document.querySelectorAll('[data-card]').forEach(b=>b.onclick=()=>{
+  const i=+b.dataset.card;
+  if(level===0){
+    if(b.dataset.lang==='en'){selected=selected===i?null:i;render();return}
+    if(selected===null){feedback('先に英語カードを選んでね。');return}
+    if(i===selected){pairs.push(i);selected=null;if(pairs.length===5)mark();render();if(pairs.length<5)feedback('Correct! '+pairs.length+' / 5','good')}
+    else{feedback('Not quite. もう一度、日本語の意味を考えてみよう。','error')}
+  }else{selected=selected===i?null:i;checked=false;reference=false;render()}
+ });
+ document.querySelectorAll('[data-slot]').forEach(b=>b.onclick=()=>{const i=+b.dataset.slot;if(selected!==null){placed=placed.map((v,j)=>j===i?selected:v===selected?null:v);selected=null}else placed[i]=null;checked=false;reference=false;render()});
+ document.querySelectorAll('[data-input]').forEach(b=>b.oninput=()=>{const i=+b.dataset.input;typed[i]=b.value;b.classList.remove('correct','wrong');const preview=document.querySelector('[data-preview="'+i+'"]');preview.textContent=b.value||'('+(i+1)+')　____';preview.className='slot '+(b.value?'filled':'')});
+ if(el('typingForm'))el('typingForm').onsubmit=e=>{e.preventDefault();if(el('check'))el('check').click()};
+ if(el('check'))el('check').onclick=()=>{
+  checked=true;const good=level===3?typed.filter((v,i)=>isCorrect(v,t().cards[i][0])).length:placed.filter((v,i)=>v===i).length;
+  if(good===5)mark();render();feedback(good===5?(level===3?'Perfect! 5 / 5 正解！ 次は音読・シャドーイングです。':'Perfect! 5 / 5 正解！'):good+' / 5 正解。赤い空欄を見直して、もう一度挑戦しよう。',good===5?'good':'error');
+ };
+ if(el('showRef'))el('showRef').onclick=()=>{reference=!reference;render()};
+ if(el('writing'))el('writing').oninput=()=>{writing=el('writing').value;el('wc').textContent=words(writing)+' words';if(el('showRef'))el('showRef').disabled=!writing.trim();if(reference){checklist=[false,false,false,false];document.querySelectorAll('[data-self]').forEach(c=>c.checked=false);if(el('complete'))el('complete').disabled=true;if(el('next')){render();el('writing').focus()}}};
+ document.querySelectorAll('[data-self]').forEach(b=>b.onchange=()=>{checklist[+b.dataset.self]=b.checked;if(el('complete'))el('complete').disabled=!checklist.every(Boolean);else if(el('next')&&!checklist.every(Boolean))render()});
+ if(el('complete'))el('complete').onclick=()=>{if(!checklist.every(Boolean))return;mark();render();feedback('Great work! 自己チェックが完了しました。','good')};
+ if(el('reset'))el('reset').onclick=reset;
+ if(el('next'))el('next').onclick=()=>{if(level===3){openShadow();return;}if(level<4)level++;else{theme=(theme+1)%topics.length;level=0}reset();el('exercise').scrollIntoView({behavior:'smooth',block:'start'})};
+}
+
+function modelParts(){
+ const s=t().segments,c=t().cards.map(x=>x[0]);
+ const rel=s[4].indexOf(',');
+ const first2=(rel<0?s[4]:s[4].slice(0,rel));
+ const rest2=rel<0?'':s[4].slice(rel+1);
+ return [[(s[0]+c[0]).trim(),(s[1]+c[1]+s[2]).trim()],[(s[3]+c[2]+first2+(rel>=0?',':'')).trim(),(rest2+c[3]+s[5]).trim()], [s[6].trim(),(c[4]+s[7]).trim()]];
+}
+function audioSupported(){return typeof window!=='undefined'&&'speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined'}
+function voiceId(v){return v.voiceURI||v.name+'|'+v.lang}
+function isEnglishVoice(v){return /^en(?:[-_]|$)/i.test(v.lang||'')}
+function isUSVoice(v){return /^en[-_]US$/i.test(v.lang||'')}
+function isGoogleUS(v){return isUSVoice(v)&&/google/i.test(v.name||'')}
+function listEnglishVoices(){if(!audioSupported())return [];try{return window.speechSynthesis.getVoices().filter(isEnglishVoice)}catch{return []}}
+function preferredVoice(voices){
+ const selected=audioVoiceId!=='auto'&&voices.find(v=>voiceId(v)===audioVoiceId);
+ return selected||voices.find(v=>isGoogleUS(v)&&/^Google US English$/i.test(v.name))||voices.find(isGoogleUS)||voices.find(v=>isUSVoice(v)&&/female|samantha|allison|ava|emma|aria|jenny|zira|susan|joanna|salli|kendra|michelle|ana/i.test(v.name||''))||voices.find(v=>isUSVoice(v)&&v.default)||voices.find(isUSVoice)||voices.find(v=>v.default)||voices[0]||null;
+}
+function refreshVoices(){
+ const sel=el('audioVoice'), note=el('voiceNote');if(!sel||!note)return;
+ const voices=listEnglishVoices();
+ const sorted=[...voices].sort((a,b)=>Number(isGoogleUS(b))-Number(isGoogleUS(a))||Number(isUSVoice(b))-Number(isUSVoice(a))||(a.name||'').localeCompare(b.name||''));
+ sel.innerHTML='<option value="auto">自動選択（Google US English を優先）</option>'+sorted.map(v=>'<option value="'+esc(voiceId(v))+'">'+esc(v.name+' ('+v.lang+')')+'</option>').join('');
+ sel.value=sorted.some(v=>voiceId(v)===audioVoiceId)?audioVoiceId:'auto';
+ const voice=preferredVoice(voices);
+ note.textContent=voice?'使用音声：'+voice.name+' ('+voice.lang+')'+(!isGoogleUS(voice)&&audioVoiceId==='auto'?' — Google US English が利用できないため代替音声を使用します。':''):'音声リストを取得できていません。端末の既定英語音声を使用します。';
+}
+function setShadowStatus(message,error=false){const status=el('shadowStatus');if(status){status.textContent=message;status.className='shadow-status'+(error?' error':'')}}
+function markSpeech(sentence=-1,chunk=-1){
+ document.querySelectorAll('[data-audio-line]').forEach(n=>n.classList.toggle('speaking',sentence===-2||+n.dataset.audioLine===sentence));
+ document.querySelectorAll('[data-audio-chunk]').forEach(n=>n.classList.toggle('speaking',chunk>=0&&n.dataset.audioChunk===sentence+'-'+chunk));
+}
+function stopAudio(message=''){
+ audioToken++;
+ clearTimeout(audioTimer);clearTimeout(audioWatchdog);audioTimer=null;audioWatchdog=null;activeUtterance=null;
+ if(audioSupported()){try{window.speechSynthesis.cancel()}catch{}}
+ markSpeech();
+ if(el('audioStop'))el('audioStop').disabled=true;
+ if(message)setShadowStatus(message);
+}
+function openShadow(){
+ stopAudio();level=3;shadowOpen=true;shadowRounds=0;renderNav();render();
+ el('exercise').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function renderShadow(){
+ const chunks=modelParts();
+ const select=(id,arr,val)=>'<select id="'+id+'">'+arr.map(([v,label])=>'<option value="'+v+'" '+(String(v)===String(val)?'selected':'')+'>'+label+'</option>').join('')+'</select>';
+ el('exercise').innerHTML='<div class="current-topic">'+esc(t().title)+' · '+esc(t().ja)+'</div><h2>Level 4 → 5　音読・シャドーイング</h2><p class="instruction">まず英文を聞き、声に出してまねしよう。慣れたら英文を隠して、耳だけを頼りに練習。何度でも繰り返してから自由英作文へ進めます。</p>'
+ +'<div class="shadow-panel"><label class="voice-control">読み上げ音声<select id="audioVoice" aria-describedby="voiceNote"><option value="auto">自動選択（Google US English を優先）</option></select><p class="voice-note" id="voiceNote"></p></label><div class="shadow-settings"><label>読み上げ速度'+select('audioRate',[[0.75,'ゆっくり 0.75×'],[0.9,'ややゆっくり 0.9×'],[1,'標準 1.0×'],[1.15,'速め 1.15×']],audioRate)+'</label><label>繰り返し回数'+select('audioRepeat',[[1,'1回'],[3,'3回'],[5,'5回'],[10,'10回']],audioRepeat)+'</label><label>復唱の待ち時間'+select('audioGap',[['auto','読み上げと同じ長さ'],[3,'3秒'],[5,'5秒'],[8,'8秒'],[12,'12秒']],audioGap)+'</label></div>'
+ +'<div class="shadow-buttons"><button class="primary" id="playAll">▶ 全文を聞く</button><button class="primary" id="playSentence">▶ 1文ずつ＋復唱</button><button class="primary" id="playChunks">▶ スラッシュ＋復唱</button><button class="secondary" id="audioStop" disabled>■ 停止</button></div><div class="shadow-status" role="status" aria-live="polite" id="shadowStatus">再生方法を選んでスタート。</div><div class="shadow-count" id="shadowCount">全文練習の完了回数：'+shadowRounds+' 回</div></div>'
+ +'<label class="shadow-toggle"><input type="checkbox" id="audioHide" '+(audioHide?'checked':'')+'> 英文を隠す（耳だけで練習）</label>'
+ +'<div class="shadow-words '+(audioHide?'shadow-hidden':'')+'" id="shadowWords">'+chunks.map((parts,i)=>'<div class="shadow-line" data-audio-line="'+i+'"><p class="shadow-sentence-text">'+parts.map((part,j)=>'<span class="shadow-chunk" data-audio-chunk="'+i+'-'+j+'">'+esc(part)+'</span>').join('<span class="shadow-slash"> / </span>')+'</p><button class="secondary" data-one="'+i+'" aria-label="第'+(i+1)+'文を再生">▶ '+(i+1)+'文目</button></div>').join('')+'</div>'
+ +'<p class="shadow-note">全文を聞くモードでは文章に合わせてシャドーイング。復唱モードでは音声の後に待ち時間があります。音声はブラウザ・端末の英語読み上げ機能を使います。</p><div class="actions"><button class="primary" id="startWriting">Level 5 自由英作文へ →</button><button class="secondary" id="backTyping">タイピングに戻る</button></div>';
+ refreshVoices();
+ el('audioVoice').onchange=e=>{audioVoiceId=e.target.value;try{localStorage.setItem('fwe-writing-voice-v1',audioVoiceId)}catch{}stopAudio('音声を変更しました。再生ボタンを押してください。');refreshVoices()};
+ el('audioRate').onchange=e=>{audioRate=Number(e.target.value);stopAudio('速度を変更しました。再生ボタンを押してください。')};
+ el('audioRepeat').onchange=e=>{audioRepeat=Number(e.target.value);stopAudio('繰り返し回数を変更しました。')};
+ el('audioGap').onchange=e=>{audioGap=e.target.value;stopAudio('待ち時間を変更しました。')};
+ el('audioHide').onchange=e=>{audioHide=e.target.checked;el('shadowWords').classList.toggle('shadow-hidden',audioHide)};
+ el('playAll').onclick=()=>playShadow('all');
+ el('playSentence').onclick=()=>playShadow('sentence');
+ el('playChunks').onclick=()=>playShadow('chunks');
+ el('audioStop').onclick=()=>stopAudio('停止しました。');
+ document.querySelectorAll('[data-one]').forEach(b=>b.onclick=()=>playShadow('one',+b.dataset.one));
+ el('startWriting').onclick=()=>{level=4;reset();el('exercise').scrollIntoView({behavior:'smooth',block:'start'})};
+ el('backTyping').onclick=()=>{level=3;reset();el('exercise').scrollIntoView({behavior:'smooth',block:'start'})};
+ if(!audioSupported()){
+  ['playAll','playSentence','playChunks','audioVoice'].forEach(id=>el(id).disabled=true);
+  document.querySelectorAll('[data-one]').forEach(b=>b.disabled=true);
+  setShadowStatus('このブラウザでは音声読み上げが利用できません。HTMLをChrome・Edge・Safariなどで開いて試すか、英文を見て練習してください。',true);
+ }
+}
+function playShadow(mode,one=0){
+ stopAudio();
+ if(!audioSupported()){setShadowStatus('この端末では音声読み上げが利用できません。',true);return}
+ const chunks=modelParts(),sentences=chunks.map(parts=>parts.join(' '));
+ const items=mode==='all'?[{text:sentences.join(' '),sentence:-2,chunk:-1}]:mode==='one'?[{text:sentences[one],sentence:one,chunk:-1}]:mode==='sentence'?sentences.map((text,sentence)=>({text,sentence,chunk:-1})):chunks.flatMap((parts,sentence)=>parts.map((text,chunk)=>({text,sentence,chunk})));
+ const rounds=mode==='one'?1:audioRepeat, rate=audioRate,gap=audioGap, token=audioToken;
+ let round=0,index=0;
+ const synth=window.speechSynthesis;
+ el('audioStop').disabled=false;
+ function fail(){if(token!==audioToken)return;stopAudio();setShadowStatus('音声を再生できませんでした。端末の音量と英語音声の設定を確認し、再生ボタンを押してください。',true)}
+ function play(){
+  if(token!==audioToken||!shadowOpen)return;
+  const item=items[index];
+  markSpeech(item.sentence,item.chunk);
+  setShadowStatus('再生中  '+(mode==='one'?'第'+(one+1)+'文':(round+1)+' / '+rounds+' 回目 · '+(index+1)+' / '+items.length));
+  try{
+   const u=new SpeechSynthesisUtterance(item.text);u.lang='en-US';u.rate=rate;
+   const voice=preferredVoice(listEnglishVoices());
+   if(voice){u.voice=voice;u.lang=voice.lang}
+   let start=0;
+   activeUtterance=u;
+   u.onstart=()=>{if(token!==audioToken)return;start=Date.now();clearTimeout(audioWatchdog);audioWatchdog=setTimeout(fail,Math.max(30000,item.text.length*220/rate))};
+   u.onerror=fail;
+   u.onend=()=>{
+    if(token!==audioToken||!shadowOpen)return;
+    clearTimeout(audioWatchdog);audioWatchdog=null;activeUtterance=null;
+    const speakingMs=start?Date.now()-start:Math.max(800,words(item.text)*410/rate);
+    const wait=mode==='sentence'||mode==='chunks'?gap==='auto'?Math.max(1000,Math.round(speakingMs)):Number(gap)*1000:1200;
+    const lastPart=index===items.length-1;
+    const finish=()=>{if(token!==audioToken||!shadowOpen)return;index++;if(index>=items.length){index=0;round++;if(mode!=='one'){shadowRounds++;el('shadowCount').textContent='全文練習の完了回数：'+shadowRounds+' 回'}}if(round>=rounds){stopAudio();setShadowStatus(mode==='one'?'再生完了。もう一度聞くこともできます。':'Great job! 練習完了。繰り返し練習するか、Level 5へ進みましょう。');return}play()};
+    if(mode==='one'||(mode==='all'&&lastPart&&round===rounds-1)){finish();return}
+    setShadowStatus(mode==='sentence'||mode==='chunks'?'復唱タイム： 約'+(wait/1000).toFixed(1)+'秒 · 声に出してまねしてみよう。':'次の再生まで少し待ちましょう。');
+    audioTimer=setTimeout(finish,wait);
+   };
+   audioWatchdog=setTimeout(fail,15000);
+   synth.speak(u);
+  }catch{fail()}
+ }
+ play();
+}
+if(typeof window!=='undefined')window.addEventListener('pagehide',()=>stopAudio());
+if(audioSupported()&&typeof window.speechSynthesis.addEventListener==='function')window.speechSynthesis.addEventListener('voiceschanged',refreshVoices);
+
+reset();
+</script>
+</body>
+</html>
