@@ -1,258 +1,28 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="ja">
 <head>
-<meta charset="UTF-8">
-<title>It Construction Word Order Game</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FWE | 英検準1級 Writing Practice</title>
 <style>
-  body {
-    font-family: Arial, sans-serif;
-    background: #f4f6f8;
-    padding: 20px;
-    max-width: 900px;
-    margin: auto;
-  }
-  h1 { text-align: center; }
-  .intro, .ja, .correct-sentence, .summary-item {
-    background: #fff;
-    padding: 12px;
-    margin-bottom: 10px;
-    border-left: 5px solid #4a90e2;
-  }
-  .sentence-box {
-    min-height: 50px;
-    background: #fff;
-    padding: 10px;
-    margin-bottom: 10px;
-    border: 2px dashed #ccc;
-  }
-  .word {
-    display: inline-block;
-    margin: 4px;
-    padding: 8px 12px;
-    background: #e0e0e0;
-    border-radius: 6px;
-    cursor: pointer;
-  }
-  .used { background: #cfd8dc; }
-  button {
-    margin: 6px 5px;
-    padding: 8px 14px;
-    font-size: 14px;
-    cursor: pointer;
-  }
-  .feedback {
-    font-weight: bold;
-    margin-top: 10px;
-    font-size: 16px;
-  }
-  canvas {
-    position: fixed;
-    top: 0;
-    left: 0;
-    pointer-events: none;
-  }
+:root{color-scheme:light;--ink:#182e44;--muted:#52677c;--blue:#214a91;--line:#d8e3ed;--white:#fff}*{box-sizing:border-box}body{margin:0;background:#f2f6f9;color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Hiragino Sans","Yu Gothic",sans-serif}header{background:#172b4b;color:white;padding:52px 24px 46px}header>div,main{max-width:900px;margin:auto}.brand{font-size:.8rem;font-weight:750;letter-spacing:.13em;color:#b6caf6}h1{font-size:clamp(2rem,6vw,3.25rem);line-height:1.14;margin:9px 0 12px;letter-spacing:-.04em}header p{margin:0;color:#dce6f7;font-size:1rem}main{padding:29px 18px 40px}h2{font-size:1.05rem;margin:0 0 12px;font-weight:750;color:var(--muted)}.group{margin:0 0 28px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{display:flex;flex-direction:column;gap:7px;min-height:160px;text-decoration:none;position:relative;border:1px solid var(--line);background:var(--white);border-radius:15px;padding:20px 22px;color:inherit;transition:border-color .15s,background .15s,transform .15s}.card:hover{border-color:#6b94cb;background:#f8fbff;transform:translateY(-2px)}.card:focus-visible{outline:3px solid #6b94cb;outline-offset:3px}.card.featured{grid-column:1/-1;background:#eaf0ff;border-color:#a8bce4;min-height:168px}.card h3{font-size:1.22rem;line-height:1.4;margin:0;overflow-wrap:anywhere}.card.featured h3{font-size:1.5rem;color:#214a91}.card p{font-size:.91rem;color:var(--muted);margin:0;line-height:1.65}.open{display:block;font-size:.88rem;font-weight:750;color:var(--blue);margin-top:auto;padding-top:10px}footer{text-align:center;color:var(--muted);font-size:.8rem;padding:12px 0}@media(max-width:560px){header{padding:30px 18px}main{padding:20px 12px}.grid{grid-template-columns:1fr}.card,.card.featured{padding:16px;min-height:0}.card h3{font-size:1.15rem}.card.featured h3{font-size:1.3rem}}
 </style>
 </head>
 <body>
-
-<h1>It Construction Word Order Game</h1>
-
-<div class="intro">
-  全部で <strong>4問</strong> です。<br>
-  和訳を見て、英語を正しい語順に並べましょう。
-</div>
-
-<div id="game"></div>
-
-<div>
-  <button onclick="checkAnswer()">✔ Check Answer</button>
-  <button onclick="resetGame()">🔄 Restart</button>
-</div>
-
-<div id="feedback" class="feedback"></div>
-<div id="correctSentence" class="correct-sentence"></div>
-<div id="nextArea"></div>
-
-<canvas id="confetti"></canvas>
-
-<script>
-const QUESTIONS = [
-  {
-    ja: "人口は、発展途上国で今後も増え続けると予測されている。",
-    sentence: "It is predicted that the population will continue to grow in developing countries.",
-    words: ["It","is","predicted","that","the","population","will","continue","to","grow","in","developing","countries"]
-  },
-  {
-    ja: "先進国が発展途上国と高度な技術を共有することは不可欠である。",
-    sentence: "It is essential that developed countries share their advanced technology with developing countries.",
-    words: ["It","is","essential","that","developed","countries","share","their","advanced","technology","with","developing","countries"]
-  },
-  {
-    ja: "暑い地域にある国々にとって、作物の収穫量を増やすことは難しい。",
-    sentence: "It is difficult for countries in hot regions to increase crop yields.",
-    words: ["It","is","difficult","for","countries","in","hot","regions","to","increase","crop","yields"]
-  },
-  {
-    ja: "干ばつは、暑い地域にある国々が自国の作物の収穫量を増やすことを困難にしている。",
-    sentence: "Droughts make it difficult for countries in hot regions to increase their crop yields.",
-    words: ["Droughts","make","it","difficult","for","countries","in","hot","regions","to","increase","their","crop","yields"]
-  }
-];
-
-let current = 0;
-let chosen = [];
-
-const game = document.getElementById("game");
-const feedback = document.getElementById("feedback");
-const correctSentenceDiv = document.getElementById("correctSentence");
-const nextArea = document.getElementById("nextArea");
-
-function shuffle(arr) {
-  return arr.slice().sort(() => Math.random() - 0.5);
-}
-
-function speak(text) {
-  speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = "en-US";
-  speechSynthesis.speak(u);
-}
-
-/* ---------- Confetti ---------- */
-const canvas = document.getElementById("confetti");
-const ctx = canvas.getContext("2d");
-let confettiPieces = [];
-
-function startConfetti() {
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
-  confettiPieces = Array.from({length: 120}, () => ({
-    x: Math.random() * canvas.width,
-    y: Math.random() * canvas.height - canvas.height,
-    r: Math.random() * 6 + 4,
-    c: `hsl(${Math.random()*360},100%,60%)`,
-    v: Math.random() * 3 + 2
-  }));
-  requestAnimationFrame(drawConfetti);
-  setTimeout(() => confettiPieces = [], 1200);
-}
-
-function drawConfetti() {
-  ctx.clearRect(0,0,canvas.width,canvas.height);
-  confettiPieces.forEach(p => {
-    p.y += p.v;
-    ctx.beginPath();
-    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
-    ctx.fillStyle = p.c;
-    ctx.fill();
-  });
-  if (confettiPieces.length) requestAnimationFrame(drawConfetti);
-}
-/* ---------- End Confetti ---------- */
-
-function render() {
-  game.innerHTML = "";
-  feedback.textContent = "";
-  correctSentenceDiv.textContent = "";
-  nextArea.innerHTML = "";
-
-  if (current >= QUESTIONS.length) {
-    showSummary();
-    return;
-  }
-
-  const q = QUESTIONS[current];
-
-  const ja = document.createElement("div");
-  ja.className = "ja";
-  ja.textContent = `Q${current+1}. ${q.ja}`;
-  game.appendChild(ja);
-
-  const sentenceBox = document.createElement("div");
-  sentenceBox.className = "sentence-box";
-
-  chosen.forEach((w,i) => {
-    const s = document.createElement("span");
-    s.className = "word used";
-    s.textContent = w;
-    s.onclick = () => { chosen.splice(i,1); render(); };
-    sentenceBox.appendChild(s);
-  });
-
-  game.appendChild(sentenceBox);
-
-  const remaining = q.words.filter(
-    w => chosen.filter(x=>x===w).length < q.words.filter(x=>x===w).length
-  );
-
-  const box = document.createElement("div");
-  shuffle(remaining).forEach(w => {
-    const b = document.createElement("span");
-    b.className = "word";
-    b.textContent = w;
-    b.onclick = () => { chosen.push(w); render(); };
-    box.appendChild(b);
-  });
-  game.appendChild(box);
-}
-
-function checkAnswer() {
-  const q = QUESTIONS[current];
-  const user = chosen.join(" ");
-  const correct = q.sentence.replace(".","");
-
-  correctSentenceDiv.textContent = q.sentence;
-  speak(q.sentence);
-  nextArea.innerHTML = "";
-
-  if (user === correct) {
-    feedback.textContent = "🎉 Correct!";
-    startConfetti();
-
-    const nextBtn = document.createElement("button");
-    nextBtn.textContent = "➡ Next";
-    nextBtn.onclick = () => {
-      current++;
-      chosen = [];
-      render();
-    };
-    nextArea.appendChild(nextBtn);
-
-  } else {
-    feedback.textContent = "❌ Incorrect. Try again.";
-
-    const retryBtn = document.createElement("button");
-    retryBtn.textContent = "🔁 Try Again";
-    retryBtn.onclick = () => {
-      chosen = [];
-      render();
-    };
-    nextArea.appendChild(retryBtn);
-  }
-}
-
-function showSummary() {
-  game.innerHTML = "<h2>🎉 All 4 questions completed!</h2>";
-  QUESTIONS.forEach(q => {
-    const d = document.createElement("div");
-    d.className = "summary-item";
-    d.innerHTML = `
-      <strong>${q.sentence}</strong><br>
-      ${q.ja}<br>
-      <button onclick="speak('${q.sentence}')">🔊 Listen</button>
-    `;
-    game.appendChild(d);
-  });
-}
-
-function resetGame() {
-  current = 0;
-  chosen = [];
-  render();
-}
-
-render();
-</script>
-
+<header><div><div class="brand">FUN WITH ENGLISH · PRE-1</div><h1>Writing Practice</h1><p>英検準1級 ライティング練習</p></div></header>
+<main>
+<section class="group" aria-labelledby="writing"><h2 id="writing">ライティング定型・熟語</h2>
+<div class="grid">
+<a class="card featured" href="./FWE_Pre1_Writing_Phrase_Cards_12Themes.html"><h3>Writing Phrase Cards — 12 Themes</h3><p>12テーマ・60ステージ。熟語カード、タイピング、音読・シャドーイング、全文和訳付き自由英作文。</p><span class="open">練習を始める →</span></a>
+<a class="card" href="./Pre1_Issue_Writing.html"><h3>Address the issue of ...</h3><p>問題解決を表す定型文。ヒント付き・なしのタイピングと和訳を見ながらの英作文。</p><span class="open">練習を始める →</span></a>
+<a class="card" href="./Pre1_Literacy.html"><h3>Developing Literacy</h3><p>literacy と組み合わせる語彙を、4択とタイピングで練習。</p><span class="open">練習を始める →</span></a>
+</div></section>
+<section class="group" aria-labelledby="grammar"><h2 id="grammar">文法・語順並べ替え</h2>
+<div class="grid">
+<a class="card" href="./Pre-1-Writing-Exercise-1.html"><h3>It Construction</h3><p>It 構文を使った語順並べ替え（4問）。</p><span class="open">練習を始める →</span></a>
+<a class="card" href="./Pre-1-Wrting-Exercise-2.html"><h3>SVOC Construction</h3><p>SVOC 構文を使った語順並べ替え（15問）。</p><span class="open">練習を始める →</span></a>
+</div></section>
+<footer>FWE · Writing Practice</footer>
+</main>
 </body>
 </html>
