@@ -1,0 +1,144 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>英検準1級｜Address the issue of …</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f5;color:#18334a;font:16px/1.65 system-ui,sans-serif}main{max-width:890px;margin:auto;padding:4vh 20px}
+header,section,footer,nav,.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{font-weight:700;font-size:14px}strong{letter-spacing:.14em;color:#08746a}h1{font: bold clamp(25px,4vw,38px) Georgia;margin:22px 0}em{font-style:normal;color:#08746a}
+button{cursor:pointer;color:inherit;font:600 15px system-ui;border:1px solid #ccd7dc;background:white;border-radius:10px;padding:12px 17px}
+button:hover{border-color:teal}button:disabled{opacity:.45;cursor:default}
+nav{flex-wrap:nowrap;gap:5px;margin:18px 0}nav button{padding:9px 0;flex:1;font:600 15px system-ui}
+.done{background:#d0f1e5;color:#086951}nav .current,.primary{background:#18334a;color:white;border-color:#18334a}
+.bar{background:#e2ebe9;border-radius:12px;padding:4px;gap:0}.bar button{font-size:14px;padding:8px 13px;background:transparent;border:0}.bar [aria-pressed=true]{background:white;color:#08746a;box-shadow:0 2px 5px #15364315}
+article{background:white;border:1px solid #dee7e7;border-radius:20px;padding:clamp(16px,4vw,36px);box-shadow:0 6px 25px #244b5010}
+h2{font-size:21px;margin:0}small{font-size:13px;letter-spacing:.06em;color:#08746a;margin-right:12px}
+#jp{background:#eef7f4;padding:15px 18px;border-left:4px solid #169582;border-radius:4px 10px 10px 4px;font-size:17px}
+.line{font:600 clamp(20px,3vw,25px)/1.5 Georgia,serif;margin-top:18px}
+.fields{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:9px}
+input{font:500 19px/1.5 Arial;text-align:center;border:0;border-bottom:2px solid #859bad;background:#f4f7fa;padding:7px;border-radius:6px 6px 0 0;color:#18334a;max-width:100%;min-width:0}
+input::placeholder{color:#49768d;opacity:1}input:focus{outline:2px solid #158c80;background:#effbf9}
+.ok{color:#056a53;background:#e3f8ee;border-color:#16876e}.bad{background:#fff1ed;color:#ab391f;border-color:#c54324}
+#feedback{font-size:14px;color:#50677b;margin:22px 0 14px}#answer{background:#fff6de;padding:14px;border-radius:10px;font:19px/1.6 Georgia}
+footer{margin-top:16px}#check{background:#08746a;color:white;border-color:#08746a}aside{margin:15px 0;color:#556979;font-size:14px}#reset{background:transparent;border:none;font-size:13px;padding:5px;text-decoration:underline}
+@media(max-width:550px){main{padding:16px 12px}nav{gap:3px}nav button{font-size:13px}footer button{padding:11px 9px;font-size:14px}#jp{font-size:16px;padding:10px}.fields{gap:8px}h1{font-size:23px}header{font-size:12px}}
+[hidden]{display:none!important}
+textarea{display:block;width:100%;resize:vertical;border:1px solid #aabec6;border-radius:12px;padding:14px;color:#18334a;font:19px/1.65 Arial;background:#fbfdff;margin:8px 0}
+textarea:focus{outline:2px solid teal}#model{background:#fff6de;border-radius:12px;padding:16px;margin-top:16px}#sample{font:20px/1.6 Georgia;margin:6px 0}#prompt{font-size:17px;line-height:1.95;background:#eef7f4;padding:16px;border-left:4px solid #169582;border-radius:4px 12px 12px 4px}#prompt span{display:block}#prompt span+span{margin-top:6px}
+#compare{background:#08746a;color:white}#counter{font-weight:bold;color:#08746a}
+#tabs{margin-top:18px;width:fit-content}#tabs button{font-size:15px}
+</style>
+<main><header><strong>FWE　/　英検準1級 WRITING</strong><span id="count"></span></header>
+<div class="bar" id="tabs"><button id="write">自由ライティング</button><button id="type">穴埋めタイピング</button></div>
+<h1 id="title">Address the issue of <em>…</em> by <em>…</em></h1>
+<nav aria-label="問題番号"></nav>
+<article>
+<section><h2><small id="num"></small><span id="topic"></span></h2><div class="bar" id="length"><button id="one">1文で練習</button><button id="two">2文で練習</button></div><div class="bar" id="tips"><button id="hint">頭文字あり</button><button id="none">ヒントなし</button></div></section>
+<div id="free">
+<p id="prompt"><span id="j1"></span><span id="j2"></span></p>
+<section><label for="draft"><b>あなたの英文</b></label><span id="counter"></span></section>
+<textarea aria-describedby="prompt" lang="en" id="draft" rows="5" autocomplete="off" spellcheck="false" placeholder="和訳を見ながら、自分の言葉で英文を書きましょう。"></textarea>
+<div id="model" hidden><b>解答例</b><p lang="en" id="sample"></p>問題と対策が伝わるか、書いた英文と見比べましょう。別の言い方でも構いません。</div>
+<footer><button id="prev">← 前へ</button><button id="compare">解答例を見る</button><button id="forward" class="primary">次へ →</button></footer>
+</div><div id="blanks"><p id="jp"></p>
+<div class="line" lang="en">The government can address the issue of</div><div id="issue" class="fields"></div>
+<div class="line" lang="en">by</div><div id="action" class="fields"></div>
+<div id="feedback" role="status"></div><p id="answer" lang="en" hidden></p>
+<footer><button id="show">解答を見る</button><button id="check">答え合わせ</button><button class="primary" id="next">次の問題 →</button></footer>
+</div></article>
+<section><aside id="note">Space / Enter で次の単語へ。最後の欄では答え合わせができます。</aside><button id="reset">最初からやり直す</button></section>
+</main>
+<script>
+const data=[["環境問題", "global warming", "promoting the use of renewable energy", "政府は再生可能エネルギーの利用を促進することで、地球温暖化の問題に対処できる。"], ["少子化", "the declining birthrate", "providing financial support to families with children", "政府は子育て世帯に経済的支援を提供することで、少子化問題に対処できる。"], ["高齢化社会", "labor shortages", "creating more employment opportunities for elderly people", "政府は高齢者の雇用機会を増やすことで、労働力不足の問題に対処できる。"], ["教育格差", "educational inequality", "providing equal access to quality education", "政府は質の高い教育を受ける平等な機会を提供することで、教育格差の問題に対処できる。"], ["食品ロス", "food waste", "encouraging businesses to donate surplus food", "政府は企業に余剰食品の寄付を奨励することで、食品ロスの問題に対処できる。"], ["貧困", "poverty", "providing vocational training for unemployed people", "政府は失業者に職業訓練を提供することで、貧困問題に対処できる。"], ["交通渋滞", "traffic congestion", "improving public transportation systems", "政府は公共交通機関を改善することで、交通渋滞の問題に対処できる。"], ["プラスチック汚染", "plastic pollution", "imposing stricter regulations on single-use plastics", "政府は使い捨てプラスチックに対してより厳しい規制を課すことで、プラスチック汚染の問題に対処できる。"], ["地方の人口減少", "rural depopulation", "encouraging companies to establish offices in rural areas", "政府は企業に地方でのオフィス開設を奨励することで、地方の人口減少問題に対処できる。"], ["医療費の増加", "rising healthcare costs", "promoting healthier lifestyles among citizens", "政府は国民により健康的な生活習慣を促すことで、医療費の増加という問題に対処できる。"]];
+const el=id=>document.getElementById(id),nav=document.querySelector('nav');
+const extra=[
+['そうすれば、発電時に排出される二酸化炭素の量を減らせる。','This could reduce the amount of carbon dioxide released during electricity generation.'],
+['子育てにかかる費用の負担が軽くなれば、子どもを持とうと考える夫婦が増えるかもしれない。','If raising children became more affordable, more couples might consider having children.'],
+['そうすれば、企業は経験豊富な働き手の技能を活用できる。','This would allow companies to benefit from the skills of experienced workers.'],
+['そうすれば、低所得世帯の子どもたちにも、大学に進学する機会が広がる。','This would give children from low-income families a better chance of attending university.'],
+['例えば、スーパーはまだ食べられる売れ残りの食品を地域のフードバンクに寄付できる。','For example, supermarkets could donate unsold food that is still safe to eat to local food banks.'],
+['こうした訓練を通じて、失業者は安定した仕事を得るために必要な技能を身につけられる。','Through such training, unemployed people could acquire the skills they need to find stable jobs.'],
+['例えば、バスの運行本数が増えれば、車で通勤する人が減るかもしれない。','For example, if buses ran more frequently, fewer people might drive to work.'],
+['こうした規制は、企業が再利用できる容器に切り替えるきっかけになり得る。','Such regulations could encourage businesses to switch to reusable containers.'],
+['地元での雇用機会が増えれば、より多くの若者が故郷に残るかもしれない。','If more jobs were available locally, more young people might stay in their hometowns.'],
+['例えば、定期的な運動は生活習慣病の予防に役立つ。','For example, regular exercise can help prevent lifestyle-related diseases.']
+];
+let free=true,long=false;
+const drafts=[data.map(()=>''),data.map(()=>'')],heading=el('title').innerHTML,note=el('note').textContent;
+function compare(show){el('model').hidden=!show;el('compare').textContent=show?'解答例を隠す':'解答例を見る'}
+function countWords(){
+ const value=el('draft').value;
+ drafts[+long][index]=value;
+ el('counter').textContent=(value.match(/[A-Za-z]+(?:[-’'][A-Za-z]+)*/g)||[]).length+' 語';
+ const filled=drafts[+long].map(x=>!!x.trim());
+ el('count').textContent='記入済み '+filled.filter(Boolean).length+' / 10 問';
+ [...nav.children].forEach((b,i)=>{b.classList.toggle('done',filled[i]);b.setAttribute('aria-label','第'+(i+1)+'問 '+data[i][0]+(filled[i]?' 記入済み':''))})
+}
+function switchView(){
+ el('free').hidden=el('length').hidden=!free;
+ el('blanks').hidden=el('tips').hidden=free;
+ for(const [id,v] of Object.entries({write:free,type:!free,one:!long,two:long}))el(id).setAttribute('aria-pressed',v);
+ el('title').innerHTML=free?'和訳を見て英文を書こう':heading;
+ el('note').textContent=free?'1文と2文の下書きは別々に保持されます。ページを閉じると消えます。':note;
+ el('reset').textContent=free?'この解答を消す':'穴埋めをやり直す';
+ if(!free)return;
+ const [,a,b,j]=data[index];
+ el('j1').textContent=j;el('j2').hidden=!long;el('j2').textContent=extra[index][0];
+ el('sample').textContent='The government can address the issue of '+a+' by '+b+'.'+(long?' '+extra[index][1]:'');
+ el('draft').value=drafts[+long][index];compare(false);countWords();
+ el('prev').disabled=!index;el('forward').textContent=index===9?'最初の問題へ':'次へ →';
+}
+el('draft').oninput=countWords;
+el('compare').onclick=()=>compare(el('model').hidden);
+el('prev').onclick=()=>{if(index)index--;render()};
+el('forward').onclick=()=>{index=(index+1)%10;render()};
+el('write').onclick=()=>{free=true;render()};
+el('type').onclick=()=>{free=false;render()};
+el('one').onclick=()=>{long=false;render()};
+el('two').onclick=()=>{long=true;render()};
+let index=0,hints=true,states,fields,words;
+function resetAll(){states=data.map(()=>({values:[],done:false,shown:false,checked:false}));index=0;render()}
+function update(){
+ el('count').textContent='正解 '+states.filter(s=>s.done).length+' / '+data.length+' 問';
+ nav.replaceChildren();
+ states.forEach((s,i)=>{const b=document.createElement('button');b.textContent=i+1;b.className=i===index?'current':s.done?'done':'';b.setAttribute('aria-label','第'+(i+1)+'問 '+data[i][0]+(s.done?' 正解':''));if(index===i)b.setAttribute('aria-current','step');b.onclick=()=>{index=i;render()};nav.append(b)});
+ el('next').textContent=index<9?'次の問題 →':states.every(s=>s.done)?'もう一度':'未正解の問題へ';
+}
+function mode(on){
+ hints=on;
+ el('hint').setAttribute('aria-pressed',on);el('none').setAttribute('aria-pressed',!on);
+ fields.forEach((f,i)=>f.placeholder=on?words[i][0]:'');
+ if(!states[index].checked)el('feedback').textContent=on?'頭文字を含めて、1つの欄に1語ずつ入力してください。':'和訳を参考に、1つの欄に1語ずつ入力してください。';
+}
+function reveal(on){
+ states[index].shown=on;el('answer').hidden=!on;el('show').textContent=on?'解答を隠す':'解答を見る';
+}
+function check(){
+ const s=states[index];s.checked=true;
+ let n=0;
+ fields.forEach((f,i)=>{let ok=f.value.trim().toLowerCase().replace(/[‐‑–]/g,'-').replace(/\.$/,'')===words[i];f.className=ok?'ok':'bad';f.setAttribute('aria-invalid',!ok);if(ok)n++});
+ s.done=n===words.length;update();
+ el('feedback').textContent=s.done?(states.every(x=>x.done)?'全10問正解！ お疲れさまでした。':'正解！ '+n+'語すべて合っています。'):n+' / '+words.length+' 語正解。赤い欄をもう一度確認しましょう。';
+ if(s.done)reveal(true)
+}
+function render(){
+ const [topic,a,b,jp]=data[index],s=states[index];fields=[];words=[];
+ el('num').textContent='Q '+String(index+1).padStart(2,'0');el('topic').textContent=topic;el('jp').textContent=jp;
+ el('answer').textContent='The government can address the issue of '+a+' by '+b+'.';
+ for(const [id,phrase] of [['issue',a],['action',b]]){
+ const box=el(id);box.replaceChildren();
+ phrase.split(' ').forEach((word,k)=>{
+ const f=document.createElement('input'),i=fields.length;
+ fields.push(f);words.push(word);f.value=s.values[i]||'';f.lang='en';f.autocomplete='off';f.spellcheck=false;f.setAttribute('autocorrect','off');f.setAttribute('autocapitalize','none');f.setAttribute('aria-label',(id==='issue'?'問題':'対処法')+'の'+(k+1)+'語目');
+ f.style.width=Math.max(5,word.length+2)+'ch';
+ f.oninput=()=>{s.values[i]=f.value;f.className='';f.removeAttribute('aria-invalid');s.checked=false;if(s.done){s.done=false;reveal(false);update()}el('feedback').textContent='入力後に「答え合わせ」を押してください。'};
+ f.onkeydown=e=>{if(e.isComposing)return;if(e.key===' '||e.key==='Enter'){e.preventDefault();if(fields[i+1])fields[i+1].focus();else check()}else if(e.key==='Backspace'&&!f.value&&i){e.preventDefault();fields[i-1].focus()}};
+ box.append(f)
+ })
+ }
+ el('action').append('.');mode(hints);reveal(s.shown);update();if(s.checked)check();switchView()
+}
+el('hint').onclick=()=>mode(true);el('none').onclick=()=>{mode(false);reveal(false)};
+el('show').onclick=()=>reveal(el('answer').hidden);el('check').onclick=check;
+el('next').onclick=()=>{if(index<9)index++;else if(states.every(s=>s.done)){resetAll();return}else index=states.findIndex(s=>!s.done);render();fields[0].focus()};
+el('reset').onclick=()=>{if(free){if(confirm('この問題の自由英作文を消しますか？')){el('draft').value='';countWords();compare(false)}}else if(confirm('穴埋め全問の入力と正解記録を消しますか？'))resetAll()};
+resetAll()
+</script></html>
