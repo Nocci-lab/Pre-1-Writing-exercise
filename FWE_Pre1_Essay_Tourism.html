@@ -92,10 +92,12 @@ function render4(e){
  if(para===4){done(4);e.innerHTML=head(4,'4段落完成！','全文を何度も聞き、シャドーイングをしてから自由英作文へ進もう。')+'<div class="model">'+p.map(x=>'<p>'+esc(x)+'</p>').join('')+'</div>'+audioControls(p)+nextLevel(5);bindAudio(p);bindNext(5);return}
  const b=level4Exercise(para);
  const scaffold=b.t.split(/(\{\d+\})/).map(s=>{const m=s.match(/^\{(\d+)\}$/);if(!m)return esc(s);const i=Number(m[1]);return '<span class="blank l4-blank" id="l4blank'+i+'">('+(i+1)+')　____</span>'}).join('');
- e.innerHTML=head(4,'空欄をタイピングする','日本語のヒントを見て、各空欄に入るフレーズを英語で入力しよう。正解後に音読・シャドーイングへ進もう。')+
+ e.innerHTML=head(4,'空欄をタイピングする','日本語のヒントを見て、各空欄に入るフレーズを英語で入力しよう。最初の不正解から2回やり直しても正解できなければ、その空欄の答えが表示されるよ。正解後に音読しよう。')+
  '<div class="para-label">'+(para+1)+' / 4 · '+LABELS[para]+'</div><div class="jp">'+esc(d().jp[para])+'</div><div class="sentence l4-sentence" id="l4scaffold">'+scaffold+'</div>'+
  '<form id="paragraph"><label class="small l4-toggle"><input type="checkbox" id="l4hint"> 頭文字ヒントを表示</label><div class="l4-fields">'+b.a.map((item,i)=>'<div class="l4-field"><label for="l4answer'+i+'">'+(i+1)+'. '+esc(item[1])+'</label><input type="text" id="l4answer'+i+'" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type the phrase here"><div class="l4-result small" id="l4result'+i+'" aria-live="polite"></div></div>').join('')+'</div><div class="feedback" id="feedback" role="status"></div><div class="actions"><button class="btn" id="check" type="submit">答え合わせ</button><button class="btn" id="advance" type="button" disabled>次の段落 →</button></div></form><div id="audioBox" class="hidden">'+audioControls([p[para]])+'</div>';
  const inputs=b.a.map((_,i)=>$('#l4answer'+i));
+ const mistakes=b.a.map(()=>0), edited=b.a.map(()=>true);
+ inputs.forEach((input,i)=>{input.addEventListener('input',()=>{edited[i]=true})});
  $('#l4hint').onchange=()=>{inputs.forEach((input,i)=>{input.placeholder=$('#l4hint').checked?b.a[i][0].split(/\s+/).map(w=>w[0]+'…').join(' '):'Type the phrase here'})};
  bindAudio([p[para]]);
  $('#paragraph').onsubmit=ev=>{
@@ -105,7 +107,15 @@ function render4(e){
    const ok=norm(input.value)===norm(b.a[i][0]), result=$('#l4result'+i), blank=$('#l4blank'+i);
    input.classList.toggle('l4-correct',ok);input.classList.toggle('l4-wrong',!ok);
    input.setAttribute('aria-invalid',String(!ok));result.className='l4-result small '+(ok?'good':'warn');
-   result.textContent=ok?'✓ 正解！':input.value.trim()?'もう一度考えてみよう。':'フレーズを入力しよう。';
+   if(ok){result.textContent='✓ 正解！'}
+   else{
+    if(input.value.trim()&&edited[i]){mistakes[i]++;edited[i]=false}
+    if(mistakes[i]>=3){
+     result.innerHTML='<span>正解：<strong>'+esc(b.a[i][0])+'</strong></span>　答えを確認して、もう一度入力しよう。';
+    }else if(!input.value.trim()){result.textContent='フレーズを入力しよう。'}
+    else if(mistakes[i]===2){result.textContent='あと1回挑戦してみよう。頭文字ヒントも使えるよ。'}
+    else{result.textContent='もう一度考えてみよう。（残り2回）'}
+   }
    if(ok){correct++;input.readOnly=true;blank.textContent=b.a[i][0];blank.classList.add('filled')}
    else if(!firstWrong)firstWrong=input;
   });
