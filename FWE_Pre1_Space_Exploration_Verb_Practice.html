@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="英検準1級ライティング：宇宙開発に関する動詞・語法を6段階で練習し、Level 7で英作文に挑戦">
+<title>FWE | Space Exploration Verb Practice</title>
+<style>
+:root{--navy:#14283f;--teal:#087e80;--deep:#066769;--ink:#20364a;--muted:#60758a;--line:#dbe5e9;--bg:#f3f7f8;--red:#b93239;--green:#157652}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #32a7a4;outline-offset:3px}button:disabled{cursor:default;opacity:.55}.top{background:var(--navy);color:white;padding:22px max(24px,calc((100vw - 1120px)/2));display:flex;align-items:center;gap:15px}.brand{background:#8ce0cb;color:#123b3b;border-radius:10px;padding:8px 12px;font-weight:900;letter-spacing:.08em}.top strong{display:block;font-size:18px}.top small{color:#b9ccd9;font-size:13px}.wrap{max-width:1168px;margin:auto;padding:34px 24px 48px}.heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:24px}.heading h1{font-size:clamp(28px,4vw,43px);line-height:1.17;letter-spacing:-.04em;margin:0 0 6px;color:var(--navy)}.sub{color:var(--muted);margin:0}.tag{color:var(--deep);font-size:14px;font-weight:700;background:#ddf0eb;padding:6px 13px;border-radius:100px;white-space:nowrap}.layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:22px;align-items:start}.box{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 3px 18px #193b4e07}.sidebar{padding:18px}.side-title{font-size:13px;letter-spacing:.08em;color:var(--muted);font-weight:800;margin:0 0 12px}.levels{display:grid;gap:7px}.level{background:transparent;border:1px solid transparent;border-radius:12px;text-align:left;padding:11px 10px;display:flex;gap:11px;align-items:center;color:var(--ink);width:100%}.level:hover{background:#f4f8fa}.level.active{background:#e3f3ef;border-color:#8acbc0;color:var(--deep)}.num{width:32px;height:32px;flex:none;display:grid;place-items:center;border:1px solid var(--line);background:white;border-radius:9px;font-weight:800}.level.active .num{background:var(--teal);border-color:var(--teal);color:white}.lname{font-weight:800;font-size:14px;line-height:1.35;display:block}.ldesc{font-size:12px;color:var(--muted);display:block;margin-top:3px}.done{margin-left:auto;font-size:14px;color:var(--green);font-weight:700}.tools{border-top:1px solid var(--line);margin-top:17px;padding-top:12px;display:grid;gap:8px}.quiet{background:white;border:1px solid var(--line);color:var(--navy);border-radius:10px;padding:9px 12px;font-weight:700;font-size:14px}.quiet:hover{background:#f3f8f8}.main{padding:28px 30px;min-height:510px}.progress-head{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:14px;font-weight:700}.progress-head strong{color:var(--deep)}.track{height:8px;background:#e8eeef;border-radius:10px;overflow:hidden;margin:10px 0 25px}.fill{height:100%;background:var(--teal);transition:width .2s;border-radius:10px}.question-label{font-size:13px;font-weight:800;color:var(--muted)}.jp{font-size:clamp(21px,3vw,28px);font-weight:850;line-height:1.5;margin:5px 0 22px}.exercise{background:#f3f8fa;border:1px solid #e2eced;border-radius:14px;padding:22px;min-height:100px}.phrase{display:flex;align-items:center;flex-wrap:wrap;gap:10px;font-size:clamp(21px,3vw,30px);font-weight:650;line-height:1.8;letter-spacing:-.01em}.blank{display:inline-block;min-width:95px;border-bottom:3px solid var(--teal);text-align:center;color:var(--teal);font-weight:800}.phrase input{font-size:23px;font-weight:700;max-width:100%;width:clamp(92px,15vw,140px);padding:6px 9px;border:1.5px solid #9ab7c3;border-radius:8px;background:white;color:var(--navy)}.phrase input:focus,.full:focus{border-color:var(--teal)}.full{width:100%;border:1.5px solid #9ab7c3;border-radius:9px;padding:13px 14px;font-size:22px;color:var(--navy);background:white}.hints{font-size:21px;line-height:1.7;font-family:ui-monospace,monospace;color:var(--deep);font-weight:700;overflow-wrap:anywhere;margin:0 0 14px}.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}.choice{background:white;text-align:left;border:1.5px solid #d5e2e5;border-radius:11px;padding:14px;font-size:21px;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:12px}.choice:hover{border-color:var(--teal);background:#edf8f6}.letter{font-size:14px;background:#edf2f4;color:var(--muted);padding:3px 9px;border-radius:6px}.choice.correct{border-color:#23936b;background:#e7f6ed;color:var(--green)}.choice.wrong,.phrase input.wrong,.full.wrong{border-color:#cf5256;background:#fff0f0;color:var(--red)}.actions{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-top:19px;flex-wrap:wrap}.primary{border:0;background:var(--teal);color:white;padding:12px 24px;border-radius:11px;font-weight:800;min-width:145px}.primary:hover{background:var(--deep)}.feedback{margin-top:18px;line-height:1.65;padding:14px 16px;border-radius:11px;font-size:15px;white-space:normal}.feedback:empty{display:none}.feedback.error{color:#822c32;background:#fff2f2;border:1px solid #f3c9cb}.feedback.ok{color:#136444;background:#e9f6ef;border:1px solid #bce5cc}.feedback.reveal{background:#fff8e8;border:1px solid #eadcb3;color:#75551e}.answer{font-size:21px;font-weight:800;display:block;color:var(--navy);margin:5px 0}.correction{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.badword{background:#fbd7d7;color:#a6232d;border-radius:5px;padding:2px 7px;font-weight:800}.goodword{background:#e6f2ea;color:#186347;padding:2px 7px;border-radius:5px}.helper{font-size:14px;color:var(--muted);margin:16px 0 0}.helper strong{color:var(--deep)}.summary h2{font-size:30px;margin:10px 0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}.stat{background:#f2f7f7;border-radius:12px;padding:16px;text-align:center}.stat b{display:block;font-size:34px;color:var(--deep);line-height:1.1}.stat small{color:var(--muted)}.reviewlist{padding-left:23px;font-size:15px}.reviewlist li{margin:8px 0}.reviewlist strong{display:block}.listitems{display:grid;gap:12px}.listrow{border-bottom:1px solid var(--line);padding:0 0 12px}.listrow b{display:block;font-size:20px;color:var(--navy)}.listrow p{margin:2px 0;color:var(--muted);font-size:14px}.speak{float:right;background:#ecf5f4;border:1px solid #c5ded9;border-radius:8px;padding:5px 9px;color:var(--deep);font-weight:700;font-size:13px}.foot{font-size:13px;color:var(--muted);text-align:center;margin-top:24px}@media(max-width:760px){.wrap{padding:20px 14px}.layout{grid-template-columns:1fr}.sidebar{padding:13px}.levels{grid-template-columns:repeat(3,1fr)}.level{padding:8px 5px;gap:5px}.num{width:23px;height:25px;font-size:13px}.lname{font-size:12px}.ldesc{display:none}.tools{grid-template-columns:1fr 1fr}.main{padding:19px 16px;min-height:0}.heading{align-items:flex-start;flex-direction:column;gap:10px}.exercise{padding:15px}.choices{gap:8px}.choice{font-size:17px;padding:11px;gap:6px}.stats{gap:6px}.stat{padding:13px 5px}.stat small{font-size:11px}.top{padding:15px}.tag{display:none}}
+.essay-title{color:var(--navy);font-size:25px;margin:13px 0 15px}.essay-instructions{background:#f3f8fa;border:1px solid #dbe5e9;padding:13px 18px;border-radius:12px;margin-bottom:22px}.essay-instructions ul{margin:0;padding-left:20px}.essay-instructions li{margin:4px 0}.essay-list{display:grid;gap:16px}.essay-card{border:1px solid var(--line);border-radius:13px;padding:21px 23px;background:#fff}.essay-label{font-size:13px;font-weight:800;color:var(--deep);margin-top:12px;letter-spacing:.06em}.essay-card h3{font-size:clamp(19px,2.5vw,23px);line-height:1.45;margin:5px 0 15px;color:var(--navy)}.essay-card ul{margin:5px 0 0;padding-left:22px;display:grid;gap:4px}.essay-card li{font-size:17px}@media(max-width:760px){.essay-card{padding:16px}.essay-title{font-size:22px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="brand">FWE</div><div><strong>Fun With English</strong><small>英検準1級 Writing Practice</small></div></header>
+<div class="wrap">
+<div class="heading"><div><h1>Space Exploration Verb Practice</h1><p class="sub">宇宙開発をテーマに、動詞・語法・目的語を覚えよう。</p></div><span class="tag">15 expressions · 7 levels</span></div>
+<div class="layout">
+<aside class="box sidebar"><p class="side-title">LEVEL SELECT</p><nav id="levels" class="levels" aria-label="レベル選択"></nav><div class="tools"><button class="quiet" id="restart">このレベルを最初から</button><button class="quiet" id="list">表現リストを見る</button></div></aside>
+<main class="box main" id="main"></main>
+</div><p class="foot">FWE Writing Practice · 英検準1級</p>
+</div>
+<script>
+const items=[
+  {
+    "jp": "宇宙開発に公的資金を投資する",
+    "phrases": [
+      "invest public funds in space exploration",
+      "invest public money in space exploration",
+      "spend public funds on space exploration",
+      "spend public money on space exploration",
+      "allocate public funds to space exploration",
+      "devote public funds to space exploration"
+    ],
+    "v": 0,
+    "g": [
+      0,
+      3
+    ],
+    "tip": "invest A in B（AをBに投資する）。spend A on B / allocate A to B も使える。",
+    "d": [
+      "prevent",
+      "monitor",
+      "launch"
+    ]
+  },
+  {
+    "jp": "科学的知識を発展させる",
+    "phrases": [
+      "advance scientific knowledge",
+      "expand scientific knowledge",
+      "enhance scientific knowledge",
+      "increase scientific knowledge",
+      "deepen scientific knowledge",
+      "further scientific knowledge"
+    ],
+    "v": 0,
+    "g": [
+      0
+    ],
+    "tip": "advance / expand / deepen + scientific knowledge。",
+    "d": [
+      "impose",
+      "allocate",
+      "launch"
+    ]
+  },
+  {
+    "jp": "革新的な技術を開発する",
+    "phrases": [
+      "develop innovative technologies",
+      "create innovative technologies",
+      "invent innovative technologies",
+      "develop innovative technology",
+      "develop new and innovative technologies"
+    ],
+    "v": 0,
+    "g": [
+      0
+    ],
+    "tip": "develop / create / invent + innovative technologies。",
+    "d": [
+      "allocate",
+      "impose",
+      "prevent"
+    ]
+  },
+  {
+    "jp": "雇用機会を生み出す",
+    "phrases": [
+      "create job opportunities",
+      "generate job opportunities",
+      "create employment opportunities",
+      "generate employment opportunities",
+      "provide job opportunities",
+      "provide employment opportunities"
+    ],
+    "v": 0,
+    "g": [
+      0
+    ],
+    "tip": "create / generate + job opportunities。",
+    "d": [
+      "monitor",
+      "impose",
+      "launch"
+    ]
+  },
+  {
+    "jp": "経済成長を促進する",
+    "phrases": [
+      "stimulate economic growth",
+      "promote economic growth",
+      "boost economic growth",
+      "foster economic growth",
+      "encourage economic growth",
+      "accelerate economic growth",
+      "drive economic growth"
+    ],
+    "v": 0,
+    "g": [
+      0
+    ],
+    "tip": "stimulate / promote / boost + economic growth。",
+    "d": [
+      "impose",
+      "allocate",
+      "launch"
+    ]
+  },
+  {
+    "jp": "国際協力を促進する",
+    "phrases": [
+      "promote international cooperation",
+      "encourage international cooperation",
+      "foster international cooperation",
+      "facilitate international cooperation",
+      "strengthen international cooperation",
+      "enhance international cooperation",
+      "promote global cooperation"
+    ],
+    "v": 0,
+    "g": [
+      0
+    ],
+    "tip": "promote / foster / facilitate + international cooperation。",
+    "d": [
+      "allocate",
+      "launch",
+      "pose"
+    ]
+  },
+  {
+    "jp": "環境の変化を監視する",
+    "phrases": [
+      "monitor environmental changes",
+      "track environmental changes",
+      "observe environmental changes",
+      "monitor changes in the environment",
+      "track changes in the environment"
+    ],
+    "v": 0,
+    "g": [
+      0
+    ],
+    "tip": "monitor / track / observe + environmental changes。",
+    "d": [
+      "allocate",
+      "impose",
+      "pose"
+    ]
+  },
+  {
+    "jp": "小惑星の衝突から地球を守る",
+    "phrases": [
+      "protect Earth from asteroid impacts",
+      "protect the Earth from asteroid impacts",
+      "defend Earth from asteroid impacts",
+      "defend the Earth from asteroid impacts",
+      "shield Earth from asteroid impacts",
+      "shield the Earth from asteroid impacts",
+      "protect Earth against asteroid impacts",
+      "protect the Earth against asteroid impacts",
+      "defend Earth against asteroid impacts",
+      "defend the Earth against asteroid impacts"
+    ],
+    "v": 0,
+    "g": [
+      0,
+      2
+    ],
+    "tip": "protect / defend + A + from / against + B。Earth と the Earth の両方が使える。",
+    "d": [
+      "allocate",
+      "monitor",
+      "impose"
+    ]
+  },
+  {
+    "jp": "ロケットの打ち上げ費用を削減する",
+    "phrases": [
+      "reduce rocket launch costs",
+      "lower rocket launch costs",
+      "cut rocket launch costs",
+      "decrease rocket launch costs",
+      "reduce the cost of rocket launches",
+      "lower the cost of rocket launches",
+      "cut the cost of rocket launches"
+    ],
+    "v": 0,
+    "g": [
+      0
+    ],
+    "tip": "reduce / lower / cut + costs。",
+    "d": [
+      "prevent",
+      "impose",
+      "launch"
+    ]
+  },
+  {
+    "jp": "教育に公的資金を割り当てる",
+    "phrases": [
+      "allocate public funds to education",
+      "allocate public money to education",
+      "devote public funds to education",
+      "devote public money to education",
+      "direct public funds to education",
+      "channel public funds into education",
+      "allocate government funds to education",
+      "provide public funding for education"
+    ],
+    "v": 0,
+    "g": [
+      0,
+      3
+    ],
+    "tip": "allocate / devote A to B。channel A into B も使える。",
+    "d": [
+      "prevent",
+      "monitor",
+      "pose"
+    ]
+  },
+  {
+    "jp": "民間の宇宙関連企業に安全規制を課す",
+    "phrases": [
+      "impose safety regulations on private space companies",
+      "enforce safety regulations on private space companies",
+      "place safety restrictions on private space companies",
+      "impose safety rules on private space companies",
+      "impose safety regulations on private space firms",
+      "introduce safety regulations for private space companies",
+      "apply safety regulations to private space companies",
+      "set safety regulations for private space companies"
+    ],
+    "v": 0,
+    "g": [
+      0,
+      3
+    ],
+    "tip": "impose A on B / apply A to B / introduce A for B。",
+    "d": [
+      "allocate",
+      "launch",
+      "prevent"
+    ]
+  },
+  {
+    "jp": "人工衛星同士の衝突を防ぐ",
+    "phrases": [
+      "prevent satellites from colliding with each other",
+      "stop satellites from colliding with each other",
+      "prevent satellites from colliding with one another",
+      "stop satellites from colliding with one another",
+      "prevent collisions between satellites",
+      "avoid collisions between satellites"
+    ],
+    "v": 0,
+    "g": [
+      0,
+      2,
+      3,
+      4
+    ],
+    "tip": "prevent / stop A from ～ing。collide with each other（互いに衝突する）。",
+    "d": [
+      "allocate",
+      "impose",
+      "launch"
+    ]
+  },
+  {
+    "jp": "宇宙ごみを除去する",
+    "phrases": [
+      "remove space debris",
+      "clear space debris",
+      "eliminate space debris",
+      "get rid of space debris",
+      "remove orbital debris",
+      "clear orbital debris"
+    ],
+    "v": 0,
+    "g": [
+      0
+    ],
+    "tip": "remove / clear / eliminate + space debris。debris は不可算名詞。",
+    "d": [
+      "allocate",
+      "impose",
+      "pose"
+    ]
+  },
+  {
+    "jp": "宇宙飛行士に深刻な危険をもたらす",
+    "phrases": [
+      "pose serious risks to astronauts",
+      "present serious risks to astronauts",
+      "create serious risks for astronauts",
+      "pose serious risks for astronauts",
+      "pose a serious risk to astronauts",
+      "present a serious risk to astronauts",
+      "put astronauts at serious risk",
+      "endanger astronauts"
+    ],
+    "v": 0,
+    "g": [
+      0,
+      3
+    ],
+    "tip": "pose a risk / risks to A。put A at risk も使える。",
+    "d": [
+      "allocate",
+      "launch",
+      "monitor"
+    ]
+  },
+  {
+    "jp": "緊急性の高い社会問題に対処する",
+    "phrases": [
+      "address urgent social problems",
+      "tackle urgent social problems",
+      "deal with urgent social problems",
+      "address pressing social issues",
+      "tackle pressing social issues",
+      "address urgent social issues",
+      "tackle urgent social issues",
+      "deal with pressing social issues",
+      "respond to urgent social problems"
+    ],
+    "v": 0,
+    "g": [
+      0
+    ],
+    "tip": "address / tackle + 問題。deal with + 問題。",
+    "d": [
+      "launch",
+      "allocate",
+      "impose"
+    ]
+  }
+];
+const levels=[['4択','動詞を選ぶ'],['頭文字あり','動詞を入力'],['ヒントなし','動詞を入力'],['動詞・語法','空欄を埋める'],['全語・ヒントあり','目的語も入力'],['自由タイピング','日本語だけで入力'],['英作文問題','TOPIC & POINTS']];
+const essayTopics=[["Should governments spend more money on space exploration?",["Scientific knowledge","Economic growth","Public spending","Social problems"]],["Should private companies play a greater role in space exploration?",["Technological innovation","Employment opportunities","Safety","Costs"]],["Should countries cooperate more closely in space exploration?",["Scientific knowledge","Cost sharing","Environmental protection","International relations"]],["Should governments impose stricter regulations on space activities?",["Space debris","Satellite safety","Innovation","Business costs"]],["Should governments prioritize solving problems on Earth over exploring space?",["Education","Environmental challenges","Technological development","Public spending"]]];
+const $=id=>document.getElementById(id);
+const norm=s=>s.toLowerCase().trim().replace(/[’‘]/g,"'").replace(/[.!?]+$/,'').replace(/\s+/g,' ');
+const words=s=>norm(s).split(' ').filter(Boolean);
+const shuffle=a=>{let b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+const canon=q=>words(q.phrases[0]);
+const matching=(q,slots)=>q.phrases.map(words).filter(p=>p.length===canon(q).length&&p.every((w,i)=>slots.includes(i)||w===canon(q)[i])).map(p=>slots.map(i=>p[i]));
+const uniq=a=>[...new Set(a)];
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+const hints=s=>words(s).map(w=>w[0]+'＿'.repeat(Math.max(0,w.length-1))).join(' ');
+let completed={};try{completed=JSON.parse(localStorage.getItem('fwe-space-exploration-completed-v1')||'{}')}catch{}
+let level=1,order=[],pos=0,attempt=0,revealed=false,everReveal=false,locked=false,results=[],review=false,mode='quiz',choices=[];
+function drawLevels(){ $('levels').innerHTML=levels.map((l,i)=>'<button class="level '+(level===i+1&&mode!=='list'?'active':'')+'" data-level="'+(i+1)+'"><span class="num">'+(i+1)+'</span><span><span class="lname">'+l[0]+'</span><span class="ldesc">'+l[1]+'</span></span>'+(completed[i+1]?'<span class="done">✓</span>':'')+'</button>').join('');document.querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>{const n=+b.dataset.level;if(mode!=='quiz'||pos===0&&attempt===0&&!locked||confirm('今の練習を終了してレベルを開始しますか？'))start(n)})}
+function start(n,subset=null){level=n;if(n===7){mode='essay';renderEssays();drawLevels();return;}order=subset?shuffle(subset):shuffle(items.map((_,i)=>i));review=!!subset;pos=0;results=[];mode='quiz';newQuestion();drawLevels()}
+function newQuestion(){attempt=0;revealed=false;everReveal=false;locked=false;const q=items[order[pos]],correct=matching(q,[q.v]).map(a=>a[0]);const verbs=uniq(items.flatMap(x=>matching(x,[x.v]).map(a=>a[0]))).filter(w=>!correct.includes(w));const distractors=shuffle(q.d.filter(w=>!correct.includes(w))).slice(0,3);choices=shuffle([canon(q)[q.v],...distractors]);render()}
+function slotsFor(q){return level<=3?[q.v]:q.g}
+function layoutPhrase(q,input){const slots=slotsFor(q);return canon(q).map((w,i)=>slots.includes(i)?(input?'<input class="part" aria-label="空欄 '+(slots.indexOf(i)+1)+'" data-index="'+i+'" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="'+(level===2?w[0]+'…':'')+'">':'<span class="blank">＿＿＿</span>'):'<span>'+esc(w)+'</span>').join(' ')}
+function render(){const q=items[order[pos]],n=order.length;let exercise=level===1?'<div class="phrase">'+layoutPhrase(q,false)+'</div><div class="choices">'+choices.map((w,i)=>'<button class="choice" data-choice="'+esc(w)+'"><span class="letter">'+String.fromCharCode(65+i)+'</span>'+esc(w)+'</button>').join('')+'</div>':level<=4?'<div class="phrase">'+layoutPhrase(q,true)+'</div>':' '+(level===5?'<div class="hints">'+esc(hints(q.phrases[0]))+'</div>':'')+'<input class="full" id="full" aria-label="英語フレーズ" placeholder="英語を入力" autocomplete="off" autocapitalize="none" spellcheck="false">';
+$('main').innerHTML='<div class="progress-head"><strong>Level '+level+''+(review?' · 復習':'')+'</strong><span>問題 '+(pos+1)+' / '+n+'　 ·　正解 '+results.filter(r=>!r.skipped).length+' / '+n+'</span></div><div class="track"><div class="fill" style="width:'+100*pos/n+'%"></div></div><div class="question-label">日本語</div><div class="jp">'+esc(q.jp)+'</div><div class="exercise">'+exercise+'</div><div id="feedback" class="feedback" role="status" aria-live="polite"></div><div id="actions" class="actions">'+(level===1?'':'<button class="primary" id="check">答え合わせ</button>')+'</div><p class="helper">'+(level===1?'最も適切な動詞を選びましょう。':level===5?'頭文字をヒントに、フレーズ全体を入力。冠詞・前置詞も含めましょう。':level===6?'日本語を見て、動詞・目的語を含むフレーズ全体を入力しましょう。':'空欄に英単語を入力してください。')+'<br>動詞は原形で入力してください。登録済みの自然な別解も正解になります。</p>';
+document.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>check([b.dataset.choice],b));if($('check'))$('check').onclick=submit;const inputs=[...document.querySelectorAll('.part,.full')];inputs.forEach((el,i)=>{el.addEventListener('input',()=>el.classList.remove('wrong'));el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(i<inputs.length-1)inputs[i+1].focus();else submit()}})});if(inputs[0])inputs[0].focus({preventScroll:true})}
+function submit(){if(locked||revealed)return;const vals=level<=4?[...document.querySelectorAll('.part')].map(x=>norm(x.value)):[norm($('full').value)];if(vals.every(v=>!v)){show('error','答えを入力してください。');return}check(vals)}
+function show(cls,html){const f=$('feedback');f.className='feedback '+cls;f.innerHTML=html}
+function distance(a,b){const p=Array.from({length:a.length+1},(_,i)=>Array.from({length:b.length+1},(_,j)=>i===0?j:j===0?i:0));for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)p[i][j]=Math.min(p[i-1][j]+1,p[i][j-1]+1,p[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return p}
+function markWords(actual,expected){let a=words(actual),b=words(expected),dp=distance(a,b),i=a.length,j=b.length,out=[];while(i||j){if(i&&j&&a[i-1]===b[j-1]){out.unshift('<span class="goodword">'+esc(a[i-1])+'</span>');i--;j--}else if(i&&j&&dp[i][j]===dp[i-1][j-1]+1){out.unshift('<span class="badword">'+esc(a[i-1])+'</span>');i--;j--}else if(j&&dp[i][j]===dp[i][j-1]+1){out.unshift('<span class="badword">［不足］</span>');j--}else{out.unshift('<span class="badword">'+esc(a[i-1])+'</span>');i--}}return '<div class="correction">'+out.join('')+'</div>'}
+function check(vals,btn){if(locked||revealed)return;const q=items[order[pos]],slots=slotsFor(q),options=level<=4?matching(q,slots):q.phrases.map(p=>[norm(p)]);const hit=options.some(o=>o.every((v,i)=>v===vals[i]));
+if(hit){locked=true;if(btn)btn.classList.add('correct');document.querySelectorAll('.part,.full,.choice').forEach(e=>e.disabled=true);const answer=level<=4?canon(q).map((w,i)=>slots.includes(i)?vals[slots.indexOf(i)]:w).join(' '):vals[0];results.push({id:order[pos],first:attempt===0&&!everReveal,revealed:everReveal});document.querySelector('.progress-head span').textContent='問題 '+(pos+1)+' / '+order.length+'　 ·　正解 '+results.filter(r=>!r.skipped).length+' / '+order.length;document.querySelector('.fill').style.width=100*(pos+1)/order.length+'%';show('ok','<strong>正解！</strong><span class="answer">'+esc(answer)+'</span>'+esc(q.tip)+(answer!==q.phrases[0]?'<br>基本表現：'+esc(q.phrases[0]):'')+'<br><button class="speak" id="speak">音声を聞く</button><span style="display:block;clear:both"></span>');$('speak').onclick=()=>speak(answer);$('actions').innerHTML='<button class="primary" id="next">'+(pos+1===order.length?'結果を見る':'次の問題')+'</button>';$('next').onclick=next;$('next').focus();return}
+attempt++;if(btn)btn.classList.add('wrong');
+if(attempt>=3){everReveal=true;revealed=true;document.querySelectorAll('.part,.full,.choice').forEach(e=>e.disabled=true);show('reveal','<strong>解答を確認しよう</strong><span class="answer">'+esc(q.phrases[0])+'</span>'+esc(q.tip)+'<br><span>答えを覚えたら、隠してもう一度入力しましょう。</span>');$('actions').innerHTML='<button class="quiet" id="skip">次へ進む</button><button class="primary" id="retry">答えを隠して再挑戦</button>';$('retry').onclick=()=>{revealed=false;attempt=0;render()};$('skip').onclick=()=>{results.push({id:order[pos],first:false,revealed:true,skipped:true});next()};return}
+let feedback='';if(level<=4){const best=[...options].sort((a,b)=>b.filter((x,i)=>x===vals[i]).length-a.filter((x,i)=>x===vals[i]).length)[0];document.querySelectorAll('.part').forEach((el,i)=>el.classList.toggle('wrong',best[i]!==vals[i]));if(attempt===2)feedback='<br>頭文字ヒント：'+best.map((w,i)=>w===vals[i]?esc(w):esc(w[0]+'＿'.repeat(Math.max(0,w.length-1)))).join(' / ')}
+else {const best=[...q.phrases].sort((a,b)=>{const aw=words(a),bw=words(b),vw=words(vals[0]);return distance(vw,aw)[vw.length][aw.length]-distance(vw,bw)[vw.length][bw.length]})[0];$('full').classList.add('wrong');feedback=markWords(vals[0],best)+(attempt===2?'<div class="hints" style="margin:10px 0 0;font-size:16px">'+esc(hints(best))+'</div>':'');}
+show('error','<strong>もう一度！</strong> '+(attempt===1?'赤い箇所を確認して修正しましょう。':'あと1回、ヒントを使って挑戦しましょう。')+feedback)}
+function speak(s){if(!('speechSynthesis' in window)){alert('このブラウザは音声読み上げに対応していません。');return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s);u.lang='en-US';u.rate=.85;const vs=speechSynthesis.getVoices(),voice=vs.find(v=>v.lang==='en-US'&&/female|samantha|zira|google us english/i.test(v.name))||vs.find(v=>v.lang==='en-US');if(voice)u.voice=voice;speechSynthesis.speak(u)}
+function next(){pos++;if(pos<order.length)newQuestion();else summary()}
+function summary(){mode='summary';const first=results.filter(r=>r.first).length,assisted=results.filter(r=>!r.first&&!r.skipped).length,skipped=results.filter(r=>r.skipped).length,misses=results.filter(r=>!r.first).map(r=>r.id);if(!review&&skipped===0){completed[level]=true;try{localStorage.setItem('fwe-space-exploration-completed-v1',JSON.stringify(completed))}catch{}}drawLevels();$('main').innerHTML='<section class="summary"><div class="progress-head"><strong>Level '+level+' 完了</strong></div><div class="track"><div class="fill" style="width:100%"></div></div><h2>お疲れさまでした！</h2><p>最初の回答で '+first+' / '+order.length+' 問正解しました。</p><div class="stats"><div class="stat"><b>'+first+'</b><small>一発正解</small></div><div class="stat"><b>'+assisted+'</b><small>修正して正解</small></div><div class="stat"><b>'+skipped+'</b><small>未正解</small></div></div>'+(misses.length?'<h3>もう一度練習したい表現</h3><ol class="reviewlist">'+misses.map(i=>'<li>'+esc(items[i].jp)+'<strong>'+esc(items[i].phrases[0])+'</strong></li>').join('')+'</ol>':'<p>すべて一発で正解！</p>')+'<div class="actions">'+(misses.length?'<button id="review" class="quiet">間違えた問題だけ復習</button>':'')+'<button id="again" class="quiet">もう一度</button>'+(level<7?'<button id="nextLevel" class="primary">Level '+(level+1)+' へ</button>':'<button id="nextLevel" class="primary">Level 1 へ</button>')+'</div></section>';$('again').onclick=()=>start(level);$('nextLevel').onclick=()=>start(level===7?1:level+1);if($('review'))$('review').onclick=()=>start(level,misses)}
+function renderEssays(){
+$('main').innerHTML='<div class="progress-head"><strong>Level 7 · Essay Practice</strong><span>5 topics</span></div><h2 class="essay-title">英検準1級 ライティング問題</h2><div class="essay-instructions"><ul><li>Write an essay on the given TOPIC.</li><li>Use TWO of the POINTS below to support your answer.</li><li>Structure: introduction, main body, and conclusion</li><li>Suggested length: 120–150 words</li></ul></div><div class="essay-list">'+essayTopics.map(([topic,points],i)=>'<section class="essay-card" aria-labelledby="essay-'+i+'"><div class="question-label">Question '+(i+1)+'</div><div class="essay-label">TOPIC</div><h3 id="essay-'+i+'">'+esc(topic)+'</h3><div class="essay-label">POINTS</div><ul>'+points.map(point=>'<li>'+esc(point)+'</li>').join('')+'</ul></section>').join('')+'</div>';
+}
+function list(){mode='list';drawLevels();$('main').innerHTML='<div class="progress-head"><strong>表現リスト</strong><button class="quiet" id="back">練習に戻る</button></div><h2>Space Exploration · 15 expressions</h2><div class="listitems">'+items.map((q,i)=>'<div class="listrow"><button class="speak" data-speak="'+i+'">音声</button><b>'+esc(q.phrases[0])+'</b><p>'+esc(q.jp)+'</p><p>別解：'+q.phrases.slice(1).map(esc).join(' / ')+'</p></div>').join('')+'</div>';$('back').onclick=()=>start(level);document.querySelectorAll('[data-speak]').forEach(b=>b.onclick=()=>speak(items[+b.dataset.speak].phrases[0]))}
+$('restart').onclick=()=>{if(mode!=='quiz'||confirm('このレベルを最初からやり直しますか？'))start(level)};$('list').onclick=list;start(1);
+</script>
+</body>
+</html>
